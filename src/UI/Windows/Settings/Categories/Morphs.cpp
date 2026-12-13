@@ -18,7 +18,7 @@ namespace {
                      "Here you can configure morph targets that will be applied to actors when certain actions are performed.\n\n"
                      "Morphs are split up in to morph categories (like breasts, belly, etc).\n"
                      "Each category can have multiple racemenu/bodyslide morphs defined (Up to 16) that are combined together.\n"
-                     "You can find the list of morph names by loading the body mod you use in Outfit Studio.";
+                     "你可以在 Outfit Studio 中加载你所用的身形 MOD，查看变形名称列表。";
                      
 
 	void DrawMorphList(GameplayMorphSettings_t& settings) {
@@ -35,16 +35,16 @@ namespace {
 		};
 
 		if (ImGuiEx::SliderF(
-			"Multiplier",
+			"倍率",
 			&settings.fMultiplier,
 			0.1f,
 			5.0f,
-			"Multiply the final combined morph shape by this value.",
+			"将最终合并的变形形状乘以此数值。",
 			"%.2fx")) {
 			mark_modified();
 		}
 
-		ImGui::SeparatorText("Morph List");
+		ImGui::SeparatorText("变形列表");
 
 		static int32_t activeEditIndex = -1;
 
@@ -117,7 +117,7 @@ namespace {
 			// Delete button only for non-empty rows
 			if (!settings.MorphNames[i].empty()) {
 				ImGui::SameLine();
-				if (ImGuiEx::ImageButton("##delete", ImageList::Export_Delete, 18, "Delete this morph entry")) {
+				if (ImGuiEx::ImageButton("##delete", ImageList::Export_Delete, 18, "删除此变形条目")) {
 					shift_left_from(i);
 					changed = true;
 
@@ -141,7 +141,7 @@ namespace {
 namespace GTS {
 
     CategoryMorphs::CategoryMorphs() {
-        m_name = "Morphs";
+        m_name = "变形";
     }
 
     void CategoryMorphs::DrawLeft() {
@@ -152,17 +152,17 @@ namespace GTS {
         {
 
 			static ImGuiEx::CollapsingTabHeader MorphSettings(
-	            "Morph Settings",
+	            "变形设置",
 	            std::initializer_list<std::string>
 	            {
 	                "Breasts",
-	            	"Belly"
+	            	"腹部"
 	            }
             );
 
             if (!Racemenu::Loaded()) {
                 MorphSettings.SetDisabledState(true);
-                MorphSettings.SetExtraInfo("Couldn't get Racemenu API");
+                MorphSettings.SetExtraInfo("无法获取 Racemenu API");
             }
 
             if (ImGuiEx::BeginCollapsingTabHeader(MorphSettings)) {
@@ -194,13 +194,13 @@ namespace GTS {
 
         ImUtil_Unique
         {
-            if (ImGui::CollapsingHeader("Performance", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("性能", ImUtil::HeaderFlagsDefaultOpen)) {
 
                 PSString T0 = "Minimum morph change threshold before applying updates.\n"
 							  "Higher values reduce performance cost by skipping small changes, but may make transitions less smooth.\n"
-							  "Set to 0 for maximum smoothness at higher performance cost.";
+							  "设为 0 可获得最大平滑度，但性能开销更高。";
 
-                ImGuiEx::SliderF("Update Delta", &Config::Gameplay.ActionSettings.fMorphEPS, 0.0f, 0.3f, T0, "%.3fx");
+                ImGuiEx::SliderF("更新间隔", &Config::Gameplay.ActionSettings.fMorphEPS, 0.0f, 0.3f, T0, "%.3fx");
                 ImGui::Spacing();
             }
         }
@@ -208,22 +208,22 @@ namespace GTS {
         ImUtil_Unique
         {
 
-            if (ImGui::CollapsingHeader("Breast Morph Settings", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("胸部变形设置", ImUtil::HeaderFlagsDefaultOpen)) {
 
                 PSString T0 = "Enable breast growth after completing certain actions (like cleavage absorbtion).\n"
-                                "- !Altering Morphs can be very FPS expensive!";
+                                "- !修改变形可能会非常吃 FPS!";
                 PSString T1 = "Toggle whether the morph should decrease over time.\n"
-                                "- !Altering Morphs can be very FPS expensive!";
-				PSString T2 = "Set the rate at which breasts should shrink over time.";
-				PSString T3 = "Set the amount breasts should increase by after each absorbtion.";
+                                "- !修改变形可能会非常吃 FPS!";
+				PSString T2 = "设置胸部随时间缩小的速率。";
+				PSString T3 = "设置每次吸收后双峰应增大的量。";
 
-                ImGuiEx::CheckBox("Enlarge Breasts On Absorbtion", &Config::Gameplay.ActionSettings.bEnlargeBreastsOnAbsorption, T0);
+                ImGuiEx::CheckBox("吸收时增大胸部", &Config::Gameplay.ActionSettings.bEnlargeBreastsOnAbsorption, T0);
 
 				ImGui::BeginDisabled(!Config::Gameplay.ActionSettings.bEnlargeBreastsOnAbsorption);
                 {
-                    ImGuiEx::CheckBox("Shrink Over Time", &Config::Gameplay.ActionSettings.bShrinkBreastsOverTime, T1);
-                    ImGuiEx::SliderF("Shrink Rate", &Config::Gameplay.ActionSettings.fBreastShrinkRate, 0.01f, 0.5f, T2, "%.2fx", !Config::Gameplay.ActionSettings.bShrinkBreastsOverTime);
-                    ImGuiEx::SliderF("Increase Per Absorbtion", &Config::Gameplay.ActionSettings.fBreastsAbsorbIncrementBy, 0.1f, 5.0f, T3, "%.2fx");
+                    ImGuiEx::CheckBox("随时间缩小", &Config::Gameplay.ActionSettings.bShrinkBreastsOverTime, T1);
+                    ImGuiEx::SliderF("缩小速率", &Config::Gameplay.ActionSettings.fBreastShrinkRate, 0.01f, 0.5f, T2, "%.2fx", !Config::Gameplay.ActionSettings.bShrinkBreastsOverTime);
+                    ImGuiEx::SliderF("每次吸收的增长量", &Config::Gameplay.ActionSettings.fBreastsAbsorbIncrementBy, 0.1f, 5.0f, T3, "%.2fx");
                 }
 				ImGui::EndDisabled();
 
@@ -234,27 +234,27 @@ namespace GTS {
         ImUtil_Unique
         {
 
-            if (ImGui::CollapsingHeader("Belly Morph Settings", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("腹部变形设置", ImUtil::HeaderFlagsDefaultOpen)) {
 
                 PSString T0 = "Enable belly growth with vore actions.\n"
-                            "- !Altering Morphs can be very FPS expensive!";
+                            "- !修改变形可能会非常吃 FPS!";
 
 				PSString T1 = "Toggle whether the morph should decrease over time.\n"
-					"- !Altering Morphs can be very FPS expensive!";
+					"- !修改变形可能会非常吃 FPS!";
 
 				PSString T2 = "The belly normally shrinks once eaten NPC's have been absored.\n"
-				  "You can however enable an additional gradual shrink of which the shrink rate value can be set here.";
+				  "但你可以启用额外的渐进式缩小，其缩小速率可在此设置。";
 
-            	PSString T3 = "Set the amount of growth per eaten NPC.";
+            	PSString T3 = "设置每吞食一个 NPC 获得的成长量。";
 
-                ImGuiEx::CheckBox("Grow Belly On Vore", &Config::Gameplay.ActionSettings.bEnableBellyMorph, T0);
+                ImGuiEx::CheckBox("丸吞时腹部膨胀", &Config::Gameplay.ActionSettings.bEnableBellyMorph, T0);
 
 				ImGui::BeginDisabled(!Config::Gameplay.ActionSettings.bEnableBellyMorph);
 				{
-					ImGuiEx::CheckBox("Shrink Over Time", &Config::Gameplay.ActionSettings.bShrinkBellyOverTime, T1);
+					ImGuiEx::CheckBox("随时间缩小", &Config::Gameplay.ActionSettings.bShrinkBellyOverTime, T1);
 
-					ImGuiEx::SliderF("Shrink Rate", &Config::Gameplay.ActionSettings.fBellyShrinkRate, 0.001f, 0.2f, T2, "%.3fx", !Config::Gameplay.ActionSettings.bShrinkBellyOverTime);
-					ImGuiEx::SliderF("Increase Per Vore", &Config::Gameplay.ActionSettings.fBellyAbsorbIncrementBy, 0.1f, 1.0f, T3, "%.2fx");
+					ImGuiEx::SliderF("缩小速率", &Config::Gameplay.ActionSettings.fBellyShrinkRate, 0.001f, 0.2f, T2, "%.3fx", !Config::Gameplay.ActionSettings.bShrinkBellyOverTime);
+					ImGuiEx::SliderF("每次丸吞的增量", &Config::Gameplay.ActionSettings.fBellyAbsorbIncrementBy, 0.1f, 1.0f, T3, "%.2fx");
 				}
 				ImGui::EndDisabled();
 

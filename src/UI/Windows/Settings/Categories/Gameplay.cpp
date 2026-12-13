@@ -32,29 +32,29 @@ namespace GTS {
 		              "Note: Most gamemodes require you to have the colossal growth perk before being able to use them.";
 
         PSString T1 = "Modify the amount grown or shrunk each tick.\n"
-    	              "Grow Rate | Shrink Rate";
+    	              "增长速率 | 缩小速率";
 
-        PSString T3 = "Set the maximum size for the \"Curse of Growth\" game mode";
+        PSString T3 = "设置“增长诅咒”游戏模式的最大体型";
 
         PSString T4 = "Multiply the size-gain rate by 25%% of your current size.\n"
-                      "The amount gained caps out at 10x scale.";
+                      "增益在体型达到 10x 时封顶。";
 
         PSString T5 = "Set the target scale to grow/shrink to when using the following game modes:\n\n"
                       "- Curse of the Giantess\n"
                       "- Curse of the Diminishing\n"
-                      "- Size Locked";
+                      "- 体型已锁定";
 
         PSString T6 = "Change how often the curse effects should be applied.\n"
-                      "The value you select is offset by +/- 10%% each time.";
+                      "你选择的值每次都会有 +/- 10%% 的偏移。";
 
-        PSString T7 = "Use the GTS Skill Level instead of the regular Level to calculate target scale.";
-        PSString T8 = "Toggle wether to also shrink back down to the target scale.";
+        PSString T7 = "使用 GTS 技能等级而非普通等级来计算目标体型比例。";
+        PSString T8 = "切换是否同时缩小回目标体型。";
                       
 
 
         const bool hasPerk = Runtime::HasPerk(PlayerCharacter::GetSingleton(), Runtime::PERK.GTSPerkColossalGrowth);
 
-        ImGuiEx::ComboExFiltered<LActiveGamemode_t>("Game Mode", a_Settings->sGameMode, [hasPerk](LActiveGamemode_t val) {
+        ImGuiEx::ComboExFiltered<LActiveGamemode_t>("游戏模式", a_Settings->sGameMode, [hasPerk](LActiveGamemode_t val) {
 	            constexpr std::array perkGated = {
 	            	LActiveGamemode_t::kGrow,
                     LActiveGamemode_t::kShrink,
@@ -94,21 +94,21 @@ namespace GTS {
 
             ImGui::Spacing();
 
-        	ImGuiEx::SliderF2("Grow/Shrink Rate", pTemp.at(0), 0.001f, 0.2f, T1, "%.3fx");
+        	ImGuiEx::SliderF2("增长/缩小速率", pTemp.at(0), 0.001f, 0.2f, T1, "%.3fx");
 
             if (UsesMultiplier) {
-                ImGuiEx::CheckBox("Multiply Rates", &a_Settings->bMultiplyGrowthrate, T4);
+                ImGuiEx::CheckBox("倍率系数", &a_Settings->bMultiplyGrowthrate, T4);
             }
 
             if (CurseModes) {
-                ImGuiEx::SliderF("Update Interval", &a_Settings->fGameModeUpdateInterval, 1.0f, 60.0f, T6, "Every %.2f Seconds");
+                ImGuiEx::SliderF("更新间隔", &a_Settings->fGameModeUpdateInterval, 1.0f, 60.0f, T6, "Every %.2f Seconds");
             }
 
             if (currentMode.value() == LActiveGamemode_t::kCurseOfTheGiantess ||
                 currentMode.value() == LActiveGamemode_t::kCurseOfDiminishing ||
                 currentMode.value() == LActiveGamemode_t::kSizeLocked){
-                ImGuiEx::SliderF("Curse of Growth Limit", &a_Settings->fCurseGrowthSizeLimit, 1.1f, 50.0f, T3, "%.2fx");
-                ImGuiEx::SliderF("Target Scale", &a_Settings->fCurseTargetScale, 0.5f, 5.0f, T5, "%.2fx");
+                ImGuiEx::SliderF("成长上限诅咒", &a_Settings->fCurseGrowthSizeLimit, 1.1f, 50.0f, T3, "%.2fx");
+                ImGuiEx::SliderF("目标体型比例", &a_Settings->fCurseTargetScale, 0.5f, 5.0f, T5, "%.2fx");
             }
             else if (LevelLocked) {
 
@@ -128,9 +128,9 @@ namespace GTS {
                     }
                 }
 
-                ImGuiEx::SliderF("Scale Per Level", &a_Settings->fScalePerLevel, 0.0001f, 0.2f, "Increase Size per Level", "Adds %.4fx per Level");
-                ImGuiEx::CheckBox("Use GTS Skill Level", &a_Settings->bUseGTSSkill, T7);
-                ImGuiEx::CheckBox("Shrink Back Down", &a_Settings->bLLShrinkBackDown, T8);
+                ImGuiEx::SliderF("每级体型增量", &a_Settings->fScalePerLevel, 0.0001f, 0.2f, "每级体型增长", "每级增加 %.4fx");
+                ImGuiEx::CheckBox("使用 GTS 技能等级", &a_Settings->bUseGTSSkill, T7);
+                ImGuiEx::CheckBox("缩回原样", &a_Settings->bLLShrinkBackDown, T8);
             }
         }
 
@@ -150,36 +150,36 @@ namespace GTS {
         ImUtil_Unique 
     	{
 
-            if (ImGui::CollapsingHeader("Perk Settings", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("技能设置", ImUtil::HeaderFlagsDefaultOpen)) {
 
                 const bool PerkCondCrush = Runtime::HasPerk(PlayerCharacter::GetSingleton(), Runtime::PERK.GTSPerkGrowthDesire);
                 const bool PerkCondHit = Runtime::HasPerk(PlayerCharacter::GetSingleton(), Runtime::PERK.GTSPerkHitGrowth);
                 const bool PerkCondAtribCap = Runtime::HasPerk(PlayerCharacter::GetSingleton(), Runtime::PERK.GTSPerkGrowthDesire);
 
                 PSString T1 = "Upon crushing someone: Grow in size.\n"
-                              "Applies to both the player and followers.";
+                              "同时适用于玩家与随从。";
 
                 PSString T2 = "On being hit: Grow in size.\n"
-                              "Applies to both the player and followers.";
+                              "同时适用于玩家与随从。";
 
                 PSString T3 = "By default, the maximum amount of bonus attributes per player level is 2.\n"
-                              "You can adjust the multiplier for this here.";
+                              "你可以在这里调整它的倍率。";
 
-                PSString T4 = "Multipier for gaining size when being hit, comes from Hit Growth perk";
+                PSString T4 = "受击时获得体型的倍率，来自“受击成长”技能";
 
-                const std::string tGrowOnCrush = fmt::format("Grow On Crush {}", (!PerkCondCrush ? "[Missing Perk]" : ""));
+                const std::string tGrowOnCrush = fmt::format("Grow On Crush {}", (!PerkCondCrush ? "[缺少技能]" : ""));
                 ImGuiEx::CheckBox(tGrowOnCrush.c_str(), &Config::Gameplay.bEnableCrushGrowth, T1, !PerkCondCrush);
 
                 ImGui::SameLine();
 
-                const std::string tGrowOnHit = fmt::format("Grow On Hit {}", (!PerkCondHit ? "[Missing Perk]" : ""));
+                const std::string tGrowOnHit = fmt::format("Grow On Hit {}", (!PerkCondHit ? "[缺少技能]" : ""));
                 ImGuiEx::CheckBox(tGrowOnHit.c_str(), &Config::Gameplay.bEnableGrowthOnHit, T2, !PerkCondHit);
 
-                const char* tGrowOnHitPower = (!PerkCondHit ? "[Missing Perk]" : "%.2fx");
-                ImGuiEx::SliderF("Grow On Hit Power", &Config::Gameplay.fHitGrowthPower, 0.01f, 3.0f, T4, tGrowOnHitPower, !PerkCondHit);
+                const char* tGrowOnHitPower = (!PerkCondHit ? "[缺少技能]" : "%.2fx");
+                ImGuiEx::SliderF("受击成长强度", &Config::Gameplay.fHitGrowthPower, 0.01f, 3.0f, T4, tGrowOnHitPower, !PerkCondHit);
 
-                const char* tSizeConfFMT = (!PerkCondAtribCap ? "[Missing Perk]" : "%.2fx");
-                ImGuiEx::SliderF("Full Assimilation Attrib. Cap", &Config::Gameplay.fFullAssimilationLevelCap, 0.1f, 5.0f, T3, tSizeConfFMT, !PerkCondAtribCap);
+                const char* tSizeConfFMT = (!PerkCondAtribCap ? "[缺少技能]" : "%.2fx");
+                ImGuiEx::SliderF("完全同化属性上限", &Config::Gameplay.fFullAssimilationLevelCap, 0.1f, 5.0f, T3, tSizeConfFMT, !PerkCondAtribCap);
 
                 ImGui::Spacing();
             }
@@ -190,21 +190,21 @@ namespace GTS {
         ImUtil_Unique 
     	{
 
-            if (ImGui::CollapsingHeader("Armor Stripping", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("剥除护甲", ImUtil::HeaderFlagsDefaultOpen)) {
 
                 PSString T1 = "Enable/disable the automatic unequipping of clothing/armor when large enough.\n"
                               "Applies to both the player and followers.\n"
                               "This system works based on size thresholds.\n"
-                              "When an armor piece is stripped, the size required for the next piece to be removed increases.";
+                              "每剥下一件护甲，移除下一件护甲所需的体型就会增加。";
 
-                PSString T2 = "Set the scale threshold at which to start unequipping pieces of clothing/armor.";
-                PSString T3 = "Set the scale threshold at which all clothing/armor is unequipped.";
+                PSString T2 = "设置开始卸下衣物/护甲部件的体型阈值。";
+                PSString T3 = "设置卸下全部衣物/护甲的体型比例阈值。";
 
-                ImGuiEx::CheckBox("Enable Armor Strip", &Config::Gameplay.bClothTearing, T1);
+                ImGuiEx::CheckBox("启用卸甲", &Config::Gameplay.bClothTearing, T1);
 
                 ImGui::BeginDisabled(!Config::Gameplay.bClothTearing);
-                ImGuiEx::SliderF("Starting Threshold", &Config::Gameplay.fClothRipStart, 1.1f, 2.5f, T2, "%.2fx");
-                ImGuiEx::SliderF("Strip All Threshold", &Config::Gameplay.fClothRipThreshold, Config::Gameplay.fClothRipStart + 0.1f, 3.5f, T3, "%.2fx",false, true);
+                ImGuiEx::SliderF("起始阈值", &Config::Gameplay.fClothRipStart, 1.1f, 2.5f, T2, "%.2fx");
+                ImGuiEx::SliderF("全部卸下阈值", &Config::Gameplay.fClothRipThreshold, Config::Gameplay.fClothRipStart + 0.1f, 3.5f, T3, "%.2fx",false, true);
                 ImGui::EndDisabled();
 
                 ImGui::Spacing();
@@ -216,21 +216,21 @@ namespace GTS {
         ImUtil_Unique 
     	{
 
-            if (ImGui::CollapsingHeader("Size Effects", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("体型效果", ImUtil::HeaderFlagsDefaultOpen)) {
 
-                PSString T1 = "When large enough, footsteps or size-related actions will launch physics-enabled items.";
+                PSString T1 = "当体型足够大时，脚步或体型相关动作会击飞带物理效果的物品。";
 
                 PSString T2 = "Apply the physics hit impulse to objects outside of the current cell.\n"
                               "Beware: This is computationally very heavy. Hence the existence of this toggle.\n"
-                              "If you experience FPS drops, try disabling this.";
+                              "如果你遇到 FPS 下降，可尝试禁用此项。";
 
-                PSString T3 = "Enable effects like dust and camera shake/rumble.";
+                PSString T3 = "启用尘土、镜头震动/轰鸣等效果。";
 
-                ImGuiEx::CheckBox("Launch Objects", &Config::Gameplay.bLaunchObjects, T1);
+                ImGuiEx::CheckBox("投射物体", &Config::Gameplay.bLaunchObjects, T1);
                 ImGui::SameLine();
-                ImGuiEx::CheckBox("Enable In All Cells", &Config::Gameplay.bLaunchAllCells, T2, !Config::Gameplay.bLaunchObjects);
-                ImGuiEx::CheckBox("Player Dust/Rumble Effects", &Config::Gameplay.bPlayerAnimEffects, T3);
-                ImGuiEx::CheckBox("Follower Dust/Rumble Effects", &Config::Gameplay.bNPCAnimEffects, T3);
+                ImGuiEx::CheckBox("在所有区域启用", &Config::Gameplay.bLaunchAllCells, T2, !Config::Gameplay.bLaunchObjects);
+                ImGuiEx::CheckBox("玩家尘土/震动效果", &Config::Gameplay.bPlayerAnimEffects, T3);
+                ImGuiEx::CheckBox("随从尘土/震动效果", &Config::Gameplay.bNPCAnimEffects, T3);
 
                 ImGui::Spacing();
             }
@@ -243,28 +243,28 @@ namespace GTS {
 
             const bool HasPerk = Runtime::HasPerk(PlayerCharacter::GetSingleton(), Runtime::PERK.GTSPerkRandomGrowth);
             const bool BalancedMode = Config::Balance.bBalanceMode;
-        	const char* Reason = "Requires \"Pleasurable Growth\" Perk";
+        	const char* Reason = "需要“愉悦成长”技能";
 
-            if (ImGuiEx::ConditionalHeader("Random Growth", Reason, HasPerk)) {
+            if (ImGuiEx::ConditionalHeader("随机增长", Reason, HasPerk)) {
 
                 PSString T1 = "Change how often the random growth should trigger.\n"
                               "Lower values = More often.\n"
                               "Higher values = Less often.\n"
                               "Set to 0.0 to disable it entirely.\n"
-							  "Note: If Balance Mode is enabled the multiplier is locked to 1.0x. It can still be disabled however by setting it to 0.0";
+							  "注意：启用平衡模式时，倍率将锁定为 1.0x。不过仍可将其设为 0.0 来禁用。";
 
                 PSString THelp = "Random Growth chance is decreased if your size is > than x1.5, up to 4 times decreased chance\n"
-                                 "If you have 'Breaching Growth' perk, random growth has a chance to start 'Large Growth' animation";
+                                 "若你拥有“破界成长”技能，随机成长时有概率开始“大型成长”动画";
 
-                const char* FmtBalance = BalancedMode ? "Balance Mode (1.0x)" : "%.2fx";
+                const char* FmtBalance = BalancedMode ? "平衡模式（1.0x）" : "%.2fx";
 
                 const char* Fmt1 = Config::Gameplay.GamemodePlayer.fRandomGrowthDelay != 0.0f ? FmtBalance : "Disabled";
                 const char* Fmt2 = Config::Gameplay.GamemodeFollower.fRandomGrowthDelay != 0.0f ? FmtBalance : "Disabled";
 
-                ImGuiEx::HelpText("About random growth", THelp);
+                ImGuiEx::HelpText("关于随机成长", THelp);
 
-                ImGuiEx::SliderF("Growth Delay Player", &Config::Gameplay.GamemodePlayer.fRandomGrowthDelay, 0.00f, 4.0f, T1, Fmt1);
-                ImGuiEx::SliderF("Growth Delay Followers", &Config::Gameplay.GamemodeFollower.fRandomGrowthDelay, 0.00f, 4.0f, T1, Fmt2);
+                ImGuiEx::SliderF("玩家成长延迟", &Config::Gameplay.GamemodePlayer.fRandomGrowthDelay, 0.00f, 4.0f, T1, Fmt1);
+                ImGuiEx::SliderF("随从成长延迟", &Config::Gameplay.GamemodeFollower.fRandomGrowthDelay, 0.00f, 4.0f, T1, Fmt2);
 
                 ImGui::Spacing();
             }
@@ -274,10 +274,10 @@ namespace GTS {
     void CategoryGameplay::DrawRight() {
 
         static ImGuiEx::CollapsingTabHeader GameModeSettingsHeader(
-            "Alternative Gamemodes",
+            "替代游戏模式",
             {
-                "Player",
-                "Followers"
+                "玩家",
+                "随从"
             }
         );
 
@@ -285,7 +285,7 @@ namespace GTS {
         std::string Reason = "";
         if (Config::Balance.bBalanceMode) {
             shouldDisable = true;
-            Reason = "Balance Mode Active";
+            Reason = "平衡模式已启用";
         }
 
         {

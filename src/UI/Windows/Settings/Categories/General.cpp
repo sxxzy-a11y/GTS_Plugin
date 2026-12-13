@@ -21,64 +21,64 @@
 
 namespace {
 
-	PSString T_Export = "Export the current mod configuration to a file.";
-	PSString T_Import = "Import the current mod configuration from the selected export file.";
-	PSString T_Delete = "Delete the currently selected settings export.";
-	PSString T_Cleanup = "Delete all but the 5 most recent exports.";
+	PSString T_Export = "将当前模组配置导出到文件。";
+	PSString T_Import = "从所选导出文件导入当前 MOD 配置。";
+	PSString T_Delete = "删除当前选中的设置导出文件。";
+	PSString T_Cleanup = "删除除最近 5 个之外的所有导出文件。";
 
 	PSString T_Reset = "Reset all settings, this does not reset any modified action keybinds.\n"
-	                   "If you want to reset those press the reset button on its page instead.";
+	                   "如需重置那些设置，请改按其页面上的重置按钮。";
 
 	PSString T_PandoraWarn = "The animations for this mod were designed to be used with the Nemesis behavior generator.\n"
 						     "Whilst pandora can use nemesis' behavior format, its not fully compatible with it.\n"
-		                     "You may experience subtle animation bugs, desyncs or some animations not playing at all if behaviors are generated through pandora for this mod.";
+		                     "如果通过 Pandora 为本模组生成行为文件，你可能会遇到细微的动画错误、不同步，甚至某些动画完全不播放的问题。";
 
 	PSString T_FirstPersonWarn = "Animations can't be checked for as they do not exist for first person.\n"
 							     "Either switch to third person or use Improved Camera 2's \"Fake First Person\"\n"
-			                     "to be able to use third person animations in first person.";
+			                     "以便能在第一人称视角下使用第三人称动画。";
 
 	PSString T_UnknownBehavior = "The used behavior generator could not be determined.\n"
-							     "This can either mean that you didn't run Nemesis/Pandora or are using another tool to generate them.";
+							     "这可能意味着你没有运行 Nemesis/Pandora，或者正在使用其他工具生成它们。";
 
 	void DrawMovement_Player() {
 		PSString T2Help = "Player movement speed is gradually reduced as the Player grows beyond the configured size threshold.\n"
 						"This prevents a large Player from moving unrealistically fast.\n"
-						"The speed reduction smoothly scales from the start threshold to the maximum threshold.";
-		PSString T0 = "Enable or fully disable this effect";
-		PSString T1 = "Prevents the Player from sprinting at or above the 'Start Reducing Player Speed At' scale.";
+						"速度降低幅度会从起始阈值到最大阈值平滑变化。";
+		PSString T0 = "启用或完全禁用此效果";
+		PSString T1 = "当体型达到或超过 'Start Reducing Player Speed At' 设定的倍率时，阻止玩家疾跑。";
 		PSString T2_1 = "The size scale at which size-based movement speed reduction begins.\n"
-						"If Player Sprint Prevention is enabled, sprinting is also disabled at this scale.";
-		PSString T2_2 = "The size scale at which the Player speed multiplier reaches the minimum value set below.";
+						"若启用了玩家冲刺阻止，在此体型比例下冲刺也会被禁用。";
+		PSString T2_2 = "玩家速度倍率达到下方所设最小值时的体型比例。";
 		PSString T2_3 =
 			"Controls the minimum movement-speed multiplier allowed by size-based speed clamping.\n"
 			"For example, 80%% means the Player will retain at least 80%% of their slow walk movement speed,\n"
-			"even after reaching the maximum clamping threshold.";
+			"即使在达到最大钳制阈值之后。";
 
 		ImGuiEx::HelpText("What is this", T2Help);
-		ImGuiEx::CheckBox("Enable this effect", &GTS::Config::General.bAlterPlayerMaxSpeed, T0);
-		ImGuiEx::CheckBox("Prevent Player Sprint", &GTS::Config::General.bPreventPlayerSprint, T1);
-		ImGuiEx::SliderF("Start Reducing Player Speed At", &GTS::Config::General.fPlayerMaxSpeedMultClampStartAt, 1.0f, 20.0f, T2_1, "When larger than %.1fx");
-		ImGuiEx::SliderF("Reach Minimum Player Speed At", &GTS::Config::General.fPlayerMaxSpeedMultClampMaxAt, GTS::Config::General.fPlayerMaxSpeedMultClampStartAt, GTS::Config::General.fPlayerMaxSpeedMultClampStartAt + 20.f, T2_2, "At %.1fx");
-		ImGuiEx::SliderF("Minimum Speed %", &GTS::Config::General.fPlayerMaxSpeedMultLerpTargetPercent, 0.0f, 100.f, T2_3, "%.0f%% Of Walk Speed");
+		ImGuiEx::CheckBox("启用此效果", &GTS::Config::General.bAlterPlayerMaxSpeed, T0);
+		ImGuiEx::CheckBox("阻止玩家疾跑", &GTS::Config::General.bPreventPlayerSprint, T1);
+		ImGuiEx::SliderF("开始降低玩家速度的体型阈值", &GTS::Config::General.fPlayerMaxSpeedMultClampStartAt, 1.0f, 20.0f, T2_1, "When larger than %.1fx");
+		ImGuiEx::SliderF("达到玩家最低速度的体型倍率", &GTS::Config::General.fPlayerMaxSpeedMultClampMaxAt, GTS::Config::General.fPlayerMaxSpeedMultClampStartAt, GTS::Config::General.fPlayerMaxSpeedMultClampStartAt + 20.f, T2_2, "At %.1fx");
+		ImGuiEx::SliderF("最低速度", &GTS::Config::General.fPlayerMaxSpeedMultLerpTargetPercent, 0.0f, 100.f, T2_3, "%.0f%% Of Walk Speed");
 		ImGui::Spacing();
 	}
 
 	void DrawMovement_NPC() {
 		PSString T2Help = "Movement speed clamping gradually reduces NPC movement speed as they exceed certain size thresholds.\n"
 							"This prevents large NPCs from moving unrealistically fast.\n"
-							"The speed reduction scales smoothly between the start and maximum thresholds.";
+							"减速幅度会在起始阈值与最大阈值之间平滑变化。";
 
-		PSString T2_1 = "The scale at which sprinting is disabled and the speed reduction begins.";
-		PSString T2_2 = "The scale at which the NPC speed multiplier is fully clamped to the value set below.";
+		PSString T2_1 = "禁用冲刺并开始减速的体型。";
+		PSString T2_2 = "NPC 速度倍率被完全限制到下方设定值时的体型比例。";
 		PSString T2_3 =
 			"Controls how slow NPCs are allowed to become when size-based speed clamping is applied.\n"
 			"For example, 80%% means NPCs will still move at least at 80%% of their normal run/jog speed,\n"
-			"even when past the max clamping threshold scale. 0%% effectively disables this feature.";
+			"即使超过最大钳制阈值体型也是如此。0%% 实际上会禁用此功能。";
 
 		ImGuiEx::HelpText("What is this", T2Help);
-		ImGuiEx::SliderF("Start Reducing NPC Speed At", &GTS::Config::General.fNPCMaxSpeedMultClampStartAt, 1.0f, 20.0f, T2_1, "When larger than %.1fx");
-		ImGuiEx::SliderF("Reach Minimum NPC Speed At", &GTS::Config::General.fNPCMaxSpeedMultClampMaxAt, GTS::Config::General.fNPCMaxSpeedMultClampStartAt, GTS::Config::General.fNPCMaxSpeedMultClampStartAt + 20.f, T2_2, "At %.1fx");
-		ImGuiEx::SliderF("Minimum Speed %", &GTS::Config::General.fNPCMaxSpeedMultLerpTargetPercent, 0.0f, 100.f, T2_3, "%.0f%% Of Walk Speed");
+		ImGuiEx::SliderF("开始降低 NPC 速度的体型", &GTS::Config::General.fNPCMaxSpeedMultClampStartAt, 1.0f, 20.0f, T2_1, "When larger than %.1fx");
+		ImGuiEx::SliderF("达到 NPC 最低速度的体型", &GTS::Config::General.fNPCMaxSpeedMultClampMaxAt, GTS::Config::General.fNPCMaxSpeedMultClampStartAt, GTS::Config::General.fNPCMaxSpeedMultClampStartAt + 20.f, T2_2, "At %.1fx");
+		ImGuiEx::SliderF("最低速度", &GTS::Config::General.fNPCMaxSpeedMultLerpTargetPercent, 0.0f, 100.f, T2_3, "%.0f%% Of Walk Speed");
 		ImGui::Spacing();
     }
 
@@ -109,7 +109,7 @@ namespace {
 
 		if (ImGuiEx::ImageButton("##Import", ImageList::Export_Load, 32, T_Import)) {
 			if(selectedExportIndex < 0) {
-				statusText = fmt::format("Select an export first", fileNames[selectedExportIndex]);
+				statusText = fmt::format("请先选择导出项", fileNames[selectedExportIndex]);
 			}
 			else if (selectedExportIndex >= 0 && selectedExportIndex < exportFiles.size()) {
 				if (GTS::Config::LoadFromExport(exportFiles[selectedExportIndex].string())) {
@@ -117,7 +117,7 @@ namespace {
 					statusText = fmt::format("✓ Applied {}", fileNames[selectedExportIndex]);
 				}
 				else {
-					statusText = "Import failed";
+					statusText = "导入失败";
 				}
 			}
 		}
@@ -127,7 +127,7 @@ namespace {
 		if (ImGuiEx::ImageButton("##Delete", ImageList::Export_Delete, 32, T_Delete)) {
 
 			if (selectedExportIndex < 0) {
-				statusText = fmt::format("Select an export first", fileNames[selectedExportIndex]);
+				statusText = fmt::format("请先选择导出项", fileNames[selectedExportIndex]);
 			}
 			else if (selectedExportIndex >= 0 && selectedExportIndex < exportFiles.size()) {
 				GTS::Config::DeleteExport(exportFiles[selectedExportIndex].string());
@@ -154,7 +154,7 @@ namespace {
 		const char* previewValue = (
 			selectedExportIndex >= 0 && selectedExportIndex < fileNames.size()) ?
 			fileNames[selectedExportIndex].c_str() :
-			"Select export file...";
+			"选择导出文件……";
 
 		if (ImGui::BeginCombo("##ExportCombo", previewValue)) {
 			for (int i = 0; i < fileNames.size(); i++) {
@@ -196,9 +196,9 @@ namespace GTS {
 			PSString T0 = "The automatic check can sometimes be unreliable.\n"
 						  "By pressing this you can forcefully try to play an animation.\n"
 						  "It is highly recommended to stand still on the ground when using this.\n\n"
-						  "A messagebox should appear stating wether the animation was successfully played or not.";
+						  "应弹出消息框，说明动画是否播放成功。";
 
-			if (ImGui::CollapsingHeader("Animations Check", ImUtil::HeaderFlagsDefaultOpen)) {
+			if (ImGui::CollapsingHeader("动画检查", ImUtil::HeaderFlagsDefaultOpen)) {
 				const auto Player = PlayerCharacter::GetSingleton();
 				const bool WorkingAnims = AnimationVars::Utility::BehaviorsInstalled(Player);
 				const bool FirstPerson = IsFirstPerson();
@@ -210,7 +210,7 @@ namespace GTS {
 				{
 					ImFontManager::Push(ImFontManager::ActiveFontType::kWidgetTitle);
 
-					ImGui::Text("Animations Installed: ");
+					ImGui::Text("已安装动画：");
 					if (FirstPerson) {
 						ImGui::SameLine(0);
 						ImGui::TextColored(ImUtil::Colors::Warning, "Unknown");
@@ -233,7 +233,7 @@ namespace GTS {
 
 				// Behavior Generator Info
 				{
-					ImGui::Text("Behavior Generator: ");
+					ImGui::Text("行为生成器：");
 					if (IsPandoraGenerated) {
 						ImGui::SameLine(0);
 						ImGui::TextColored(ImUtil::Colors::Warning, "Pandora");
@@ -255,7 +255,7 @@ namespace GTS {
 					}
 				}
 
-				if (ImGuiEx::Button("Manualy Test Animations", T0)) {
+				if (ImGuiEx::Button("手动测试动画", T0)) {
 
 					//Simulate Closing the menu
 					GTSMenu::CloseInputConsumers();
@@ -269,10 +269,10 @@ namespace GTS {
 							if (progressData.runtime > 0.5) {
 
 								if (AnimationVars::General::IsGTSBusy(Player)) {
-									PrintMessageBox("Animations should be working.");
+									PrintMessageBox("动画应可正常工作。");
 								}
 								else {
-									PrintMessageBox("Animation did not start.");
+									PrintMessageBox("动画未开始。");
 								}
 								return false;
 							}
@@ -288,7 +288,7 @@ namespace GTS {
 
 		ImUtil_Unique 
 		{
-			if (ImGui::CollapsingHeader("Export/Import Settings", ImUtil::HeaderFlagsDefaultOpen)) {
+			if (ImGui::CollapsingHeader("导出/导入设置", ImUtil::HeaderFlagsDefaultOpen)) {
 				DrawImportExport();
 			}
 		}
@@ -298,14 +298,14 @@ namespace GTS {
 		ImUtil_Unique 
 		{
 
-			PSString T0 = "Open this mod's custom skill tree";
-			PSString T1 = "Automatically complete this mod's quest.";
-			PSString T2 = "Get all of the mod's spells";
-			PSString T3 = "Instantly complete the perk tree.";
-			PSString T4 = "Get all of the mod's shouts";
+			PSString T0 = "打开该 MOD 的自定义技能树";
+			PSString T1 = "自动完成本mod的任务。";
+			PSString T2 = "获得该 MOD 的所有法术";
+			PSString T3 = "立即点满技能树。";
+			PSString T4 = "获得本 MOD 的全部龙吼";
 
 			if (ImGui::CollapsingHeader("Shortcuts", ImUtil::HeaderFlagsDefaultOpen)) {
-				if (ImGuiEx::Button("Open Skill Tree", T0)) {
+				if (ImGuiEx::Button("打开技能树", T0)) {
 					GTSMenu::CloseInputConsumers();
 					Runtime::SetFloat(Runtime::GLOB.GTSSkillMenu, 1.0f);
 				}
@@ -315,20 +315,20 @@ namespace GTS {
 				const auto Complete = ProgressionQuestCompleted();
 
 				if (!Complete) {
-					if (ImGuiEx::Button("Skip Quest", T1)) {
+					if (ImGuiEx::Button("跳过任务", T1)) {
 						SkipProgressionQuest();
 					}
 				}
 				else {
 					ImGui::SameLine();
 
-					if (ImGuiEx::Button("Get All Spells", T2, !Complete)) {
+					if (ImGuiEx::Button("获得全部法术", T2, !Complete)) {
 						GiveAllSpellsToPlayer();
 					}
 
 					ImGui::SameLine();
 
-					if (ImGuiEx::Button("Get All Perks", T3, !Complete)) {
+					if (ImGuiEx::Button("获得全部技能", T3, !Complete)) {
 						if (auto win = dynamic_cast<SettingsWindow*>(GTSMenu::WindowManager->wSettings)){
 							win->RequestClose();
 						}
@@ -337,7 +337,7 @@ namespace GTS {
 
 					ImGui::SameLine();
 
-					if (ImGuiEx::Button("Get All Shouts", T4, !Complete)) {
+					if (ImGuiEx::Button("获得全部龙吼", T4, !Complete)) {
 						GiveAllShoutsToPlayer();
 					}
 				}
@@ -351,13 +351,13 @@ namespace GTS {
 		ImUtil_Unique 
 		{
 
-			PSString T0 = "Protect essential NPCs from being crushed, eaten, or affected by size-related spells/actions.";
-			PSString T1 = "Protect followers from being crushed, eaten, or affected by size-related spells/actions.";
+			PSString T0 = "保护重要 NPC，使其免于被碾压、吞食，或受到体型相关法术/动作的影响。";
+			PSString T1 = "保护随从免于被碾压、被吞食，或受到体型相关法术/动作的影响。";
 
-			if (ImGui::CollapsingHeader("Protect Actors", ImUtil::HeaderFlagsDefaultOpen)) {
-				ImGuiEx::CheckBox("Protect Essential NPCs",&Config::General.bProtectEssentials, T0);
+			if (ImGui::CollapsingHeader("保护角色", ImUtil::HeaderFlagsDefaultOpen)) {
+				ImGuiEx::CheckBox("保护重要 NPC",&Config::General.bProtectEssentials, T0);
 				ImGui::SameLine();
-				ImGuiEx::CheckBox("Protect Followers",&Config::General.bProtectFollowers, T1);
+				ImGuiEx::CheckBox("保护随从",&Config::General.bProtectFollowers, T1);
 				ImGui::Spacing();
 			}
 	}
@@ -368,15 +368,15 @@ namespace GTS {
 
 			PSString T0 = "Enable or disable experimental compatibility with the Devourment mod.\n"
 							 "This compatibility toggle may lead to issues such as actors being swallowed with delay (because Papyrus lags) or other bugs\n\n"
-							 "If enabled, when this mod's vore actions are completed, the NPC will be delegated to the Devourment mod.";
+							 "启用后，当本模组的丸吞动作完成时，该 NPC 将移交给 Devourment 模组处理。";
 
 			PSString T1 = "Enable or disable compatibility with the Alternate Conversation Camera mod.\n"
-							 "If enabled, this mod's camera offsets during dialogue will be disabled.";
+							 "启用后，本模组在对话期间的镜头偏移将被禁用。";
 
-			if (ImGui::CollapsingHeader("Compatibility", ImUtil::HeaderFlagsDefaultOpen)) {
-				ImGuiEx::CheckBox("Devourment Compatibility",&Config::General.bDevourmentCompat, T0, !Runtime::IsDevourmentInstalled());
+			if (ImGui::CollapsingHeader("兼容性", ImUtil::HeaderFlagsDefaultOpen)) {
+				ImGuiEx::CheckBox("Devourment 兼容性",&Config::General.bDevourmentCompat, T0, !Runtime::IsDevourmentInstalled());
 				ImGui::SameLine();
-				ImGuiEx::CheckBox("Alt Conversation Cam. Compatibility", &Config::General.bConversationCamCompat, T1, !Runtime::IsAltConversationCamInstalled());
+				ImGuiEx::CheckBox("Alt 对话镜头兼容性", &Config::General.bConversationCamCompat, T1, !Runtime::IsAltConversationCamInstalled());
 				ImGui::Spacing();
 
 			}
@@ -384,13 +384,13 @@ namespace GTS {
 
 		ImUtil_Unique
 		{
-			PSString T1 = "Adjust the speed of all animations based on an actor's scale.";
-			PSString T2 = "Reduce the amount of gore in some sound and visual effects.";
+			PSString T1 = "根据角色体型调整所有动画的速度。";
+			PSString T2 = "减少某些音效和视觉效果中的血腥程度。";
 
 			if (ImGui::CollapsingHeader("Miscellaneous", ImUtil::HeaderFlagsDefaultOpen)) {
-				ImGuiEx::CheckBox("Dynamic Animation Speed", &Config::General.bDynamicAnimspeed, T1);
+				ImGuiEx::CheckBox("动态动画速度", &Config::General.bDynamicAnimspeed, T1);
 				ImGui::SameLine();
-				ImGuiEx::CheckBox("Less Gore", &Config::General.bLessGore, T2);
+				ImGuiEx::CheckBox("减少血腥", &Config::General.bLessGore, T2);
 				ImGui::Spacing();
 			}
 		}
@@ -405,21 +405,21 @@ namespace GTS {
 	                      "This mod was primarily designed with female NPCs in mind\n"
 	                      "and always assumes the player/followers are female.\n"
 	                      "Animations may not look good and could cause issues even.\n"
-	                      "Use at your own risk.";
+	                      "使用风险自负。";
 
 			PSString T1 = "Apply computationally expensive damage calculations to all NPC's in the scene.\n"
-	    	              "This toggle can be EXTREMELY fps hungry, it is highly recommended to keep it off.";
+	    	              "此开关可能会极其消耗帧数，强烈建议保持关闭。";
 			
 			PSString T2 = "Enable or disable dynamic alteration of fActivatePickLength and fActivatePickRadius ini\n"
-	    	              "It will be altered from 180 and 18 (default) to 180 and 18 * Player Scale";
+	    	              "它将从 180 与 18（默认值）改为 180 与 18 * 玩家体型倍率";
 
 
 
-	        if (ImGui::CollapsingHeader("Experimental", ImUtil::HeaderFlagsDefaultOpen)) {
-				ImGuiEx::CheckBox("Allow Male Actors", &Config::General.bEnableMales, T0);
+	        if (ImGui::CollapsingHeader("实验性功能", ImUtil::HeaderFlagsDefaultOpen)) {
+				ImGuiEx::CheckBox("允许男性角色", &Config::General.bEnableMales, T0);
 				ImGui::SameLine();
-				ImGuiEx::CheckBox("Apply Size Effects to all Actors", &Config::General.bAllActorSizeEffects, T1);
-				ImGuiEx::CheckBox("Override Item/NPC Interaction Range", &Config::General.bOverrideInteractionDist, T2);
+				ImGuiEx::CheckBox("对所有角色应用体型效果", &Config::General.bAllActorSizeEffects, T1);
+				ImGuiEx::CheckBox("覆盖物品/NPC互动范围", &Config::General.bOverrideInteractionDist, T2);
 	        }
 	    }
 	}
@@ -428,9 +428,9 @@ namespace GTS {
 
 
 		static ImGuiEx::CollapsingTabHeader ActionHeader (
-            "Movement Settings",
+            "移动设置",
 			{
-				"Player",
+				"玩家",
 				"NPC",
 			}
         );
@@ -452,19 +452,19 @@ namespace GTS {
 
 			PSString T0 = "This toggle enables automatic size adjustment:\n"
 			              "If the player or their followers are too large to fit within a room, they will be temporarily shrunk down to roughly 90%% of the room's current height.\n"
-			              "Once outside the small room, they will regrow to their previous size.";
+			              "离开小房间后，他们将恢复到之前的体型。";
 
-			PSString T1 = "Temporarily shrinks the target actor to fit the occupied furniture.";
+			PSString T1 = "暂时缩小目标角色，使其适应所占用的家具。";
 
-			if (ImGui::CollapsingHeader("Dynamic Scale", ImUtil::HeaderFlagsDefaultOpen)) {
+			if (ImGui::CollapsingHeader("动态缩放", ImUtil::HeaderFlagsDefaultOpen)) {
 
-				ImGuiEx::CheckBox("Scale To Room (Player)", &Config::General.bDynamicSizePlayer, T0);
+				ImGuiEx::CheckBox("适配房间体型（玩家）", &Config::General.bDynamicSizePlayer, T0);
 				ImGui::SameLine();
-				ImGuiEx::CheckBox("Scale To Room (Followers)", &Config::General.bDynamicSizeFollowers, T0);
+				ImGuiEx::CheckBox("适应房间大小（随从）", &Config::General.bDynamicSizeFollowers, T0);
 
-				ImGuiEx::CheckBox("Scale To Furniture (Player)", &Config::General.bDynamicFurnSizePlayer, T1);
+				ImGuiEx::CheckBox("适配家具比例（玩家）", &Config::General.bDynamicFurnSizePlayer, T1);
 				ImGui::SameLine();
-				ImGuiEx::CheckBox("Scale To Furniture (Followers)", &Config::General.bDynamicFurnSizeFollowers, T1);
+				ImGuiEx::CheckBox("按家具缩放（随从）", &Config::General.bDynamicFurnSizeFollowers, T1);
 			}
 
 			ImGui::Spacing();
@@ -475,16 +475,16 @@ namespace GTS {
 	    ImUtil_Unique 
 		{
 
-	        PSString T0 = "Enable height adjustment/correction for actors wearing high heels.";
-	        PSString T1 = "Disable HH height adjustments when using furniture to allow other mods to handle it.";
+	        PSString T0 = "启用穿高跟鞋角色的身高调整/修正。";
+	        PSString T1 = "使用家具时禁用 HH 高度调整，交由其他模组处理。";
 
 	        if (ImGui::CollapsingHeader("High-Heels", ImUtil::HeaderFlagsDefaultOpen)) {
 
-				ImGuiEx::CheckBox("Height Adjustment", &Config::General.bEnableHighHeels, T0);
+				ImGuiEx::CheckBox("身高调整", &Config::General.bEnableHighHeels, T0);
 
 				ImGui::SameLine();
 
-	        	if (ImGuiEx::CheckBox("Disable With Furniture", &Config::General.bHighheelsFurniture, T1, !Config::General.bEnableHighHeels)){
+	        	if (ImGuiEx::CheckBox("使用家具时禁用", &Config::General.bHighheelsFurniture, T1, !Config::General.bEnableHighHeels)){
 	        		ConfigModHandler::DoHighHeelStateReset();
 	            }
 
@@ -501,12 +501,12 @@ namespace GTS {
 
 	        PSString T0 = "Toggle whether actions like vore, shrink to death, or crushing\n"
 	                         "should spawn loot piles containing the dead actors' inventory.\n"
-	                         "If disabled, the inventory will be automatically transferred to the killer upon death.";
+	                         "禁用时，死亡后物品栏会自动转移给击杀者。";
 
-	        if (ImGui::CollapsingHeader("Looting", ImUtil::HeaderFlagsDefaultOpen)) {
-				ImGuiEx::CheckBox("Player: Spawn Loot Piles",&Config::General.bPlayerLootpiles, T0);
+	        if (ImGui::CollapsingHeader("搜刮", ImUtil::HeaderFlagsDefaultOpen)) {
+				ImGuiEx::CheckBox("玩家：生成战利品堆",&Config::General.bPlayerLootpiles, T0);
 				ImGui::SameLine();
-				ImGuiEx::CheckBox("Followers: Spawn Loot Piles",&Config::General.bFollowerLootpiles, T0);
+				ImGuiEx::CheckBox("随从：生成战利品堆",&Config::General.bFollowerLootpiles, T0);
 	            ImGui::Spacing();
 
 	        }
@@ -522,22 +522,22 @@ namespace GTS {
 							"- If enabled, gravity will slightly increase as the player grows: 1.0 * sqrt(size)\n"
 							"  (This means large player falls faster, but not too fast)\n"
 							"- If disabled, gravity stays constant at 1.0\n"
-							"- This option is player exclusive.";
+							"- 此选项仅限玩家";
 
 			PSString T1 = "Some animations have bad event timings during jump lands\n"
 							"- If anim timings are bad = then damage zones may spawn in air, not hitting anyone\n"
-							"- Use this slider to adjust delay, 0 = no delay, 1 = 1sec delay on jump land";
+							"- 使用此滑杆调整延迟：0 = 无延迟，1 = 跳跃落地时延迟 1 秒";
 
 			PSString T2 = "Adjusts extra jump land delay when 'Affect Player Gravity' is on\n"
 							"- It may be needed because animation may not have enough time to do foot events on ground\n"
 							"- Which will lead to not dealing any damage to enemies on the ground\n"
 							"- Acts as additional value on top of original jump land delay\n\n"
-							"- This value is further multiplied by Gravity Power.";
+							"- 此数值还会再乘以重力强度。";
 
-			if (ImGui::CollapsingHeader("Jumping", ImUtil::HeaderFlagsDefaultOpen)) {
-				ImGuiEx::CheckBox("Affect Player Gravity", &Config::General.bAlterPlayerGravity, T0);
-				ImGuiEx::SliderF("Damage Effect Delay - Gravity", &Config::General.fAdditionalJumpEffectDelay_Gravity, 0.0f, 1.0f, T2, "%.2fs", !Config::General.bAlterPlayerGravity);
-				ImGuiEx::SliderF("Damage Effect Delay", &Config::General.fAdditionalJumpEffectDelay, 0.0f, 1.0f, T1, "%.2fs");
+			if (ImGui::CollapsingHeader("跳跃", ImUtil::HeaderFlagsDefaultOpen)) {
+				ImGuiEx::CheckBox("影响玩家重力", &Config::General.bAlterPlayerGravity, T0);
+				ImGuiEx::SliderF("伤害效果延迟 - 重力", &Config::General.fAdditionalJumpEffectDelay_Gravity, 0.0f, 1.0f, T2, "%.2fs", !Config::General.bAlterPlayerGravity);
+				ImGuiEx::SliderF("伤害效果延迟", &Config::General.fAdditionalJumpEffectDelay, 0.0f, 1.0f, T1, "%.2fs");
 
 				ImGui::Spacing();
 			}

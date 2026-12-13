@@ -20,15 +20,15 @@
 namespace {
 
     PSString T0 = "Disable this input event.\n"
-        "Disabled events are completely ignored by the game and will never trigger.";
+        "被禁用的事件会被游戏完全忽略，永远不会触发。";
 
     PSString T1 = "When an action is marked as exclusive it means it will only activate if its exact key combination is being pressed.\n"
-        "(eg. If an action requires ALT+E to activate and you're also holding W while trying to trigger it with this flag set, nothing will happen unless you stop pressing W.)";
+        "（例如：某动作需要按 ALT+E 触发，而此选项开启时你又同时按着 W，那么什么都不会发生，必须先松开 W。）";
 
     PSString T2 = "The action trigger type modifies the activation behavior for an action.\n\n"
         "- Once: Trigger an action once upon pressing its key combo.\n"
         "- Release: The action will only trigger when you release its keys after pressing them.\n"
-        "- Continuous: As long as you are holding down the key combination the action event will be fired every game frame.";
+        "- 持续：只要按住组合键，动作事件就会在每个游戏帧触发。";
 
     PSString T3 = "Normaly when you press a key combo. whatever keys you are holding down are sent to the mod and the game at the same time\n"
         "Depending on what keys you press this may have undesired effects. Which is why this option exists.\n\n"
@@ -38,25 +38,25 @@ namespace {
         "- Always: Will always prevent the game from reading this key combination regardless if the action would trigger/do something or not.";
 
     PSString T4 = "This adds a time delay before an action gets triggerd if its keys are pressed.\n"
-        "(eg. if the trigger type is once and this value is set to 1.0 you'd need to hold the correct key combination for atleast 1 second before this event's action will fire.)";
+        "（例如：若触发类型为“一次”，且此值设为 1.0，则需按住正确的组合键至少 1 秒，此事件的动作才会触发。）";
 
     PSString T5 = "Change the key combination to trigger this event.\n"
         "You don't have to hold down the keys if creating a key combination. Pressing a key once will append it to the list\n"
         "After entering the new key combination press this button again to save it.\n"
-        "Pressing ESC will cancel the keybind reassignment.";
+        "按 ESC 将取消按键重新绑定。";
 
-    PSString T6 = "Click to open advanced settings for this keybind.";
+    PSString T6 = "点击打开此按键绑定的高级设置。";
 
 
-    PSString TH0 = "Filter based on an actions' name.";
-    PSString TH1 = "Reset all keybinds and their settings to default.";
+    PSString TH0 = "按动作名称进行筛选。";
+    PSString TH1 = "将所有按键绑定及设置重置为默认。";
 
 }
 
 namespace GTS {
 
     CategoryKeybinds::CategoryKeybinds() {
-        m_name = "Keybinds";
+        m_name = "按键绑定";
         for(auto& e : DefaultEvents){
             HeaderStateMap.emplace(e.Event.Event,false);
         }
@@ -126,19 +126,19 @@ namespace GTS {
             ImGui::BeginDisabled(RebindIndex > 0);
             {
                 {
-                    ImGui::InputText("Search", &SearchRes);
+                    ImGui::InputText("搜索", &SearchRes);
                     ImGuiEx::Tooltip(TH0);
                 }
 
                 ImGui::SameLine();
 
                 
-                ImGuiEx::CheckBox("Compact View", &singleColumn, "List all keybinds in a single column");
+                ImGuiEx::CheckBox("紧凑视图", &singleColumn, "以单列列出所有按键绑定");
                 Div = 1 + singleColumn;
 
                 ImGuiEx::SeperatorV();
 
-                if (ImGuiEx::ImageButton("Reset", ImageList::Generic_Reset, 18, TH1)) {
+                if (ImGuiEx::ImageButton("重置", ImageList::Generic_Reset, 18, TH1)) {
                     Keybinds::ResetKeybinds();
                 }
 
@@ -288,7 +288,7 @@ namespace GTS {
             });
 
             if (!any) {
-                ImGui::Text("No results matching search string.");
+                ImGui::Text("没有与搜索内容匹配的结果。");
             }
 
             ImGui::PopStyleVar(3);
@@ -354,7 +354,7 @@ namespace GTS {
                         VisualKeyString += VisualKeyList[i];
                         if (i + 1 < VisualKeyList.size()) VisualKeyString += " + ";
                     }
-                    std::string InputText = VisualKeyString.empty() ? "Press any Key or ESC To Cancel" : VisualKeyString;
+                    std::string InputText = VisualKeyString.empty() ? "按任意键或 ESC 取消" : VisualKeyString;
 
                     ImGui::SetNextItemWidth(keysColWidth - ImGui::GetStyle().CellPadding.x * 2);
                     ImGui::BeginDisabled(Event.Disabled);
@@ -394,7 +394,7 @@ namespace GTS {
 
                     // Options Popup
                     if (ImGui::BeginPopup(("##Options" + std::to_string(CurEventIndex)).c_str())) {
-                        ImGui::Text("Extra Options: %s", a_name.c_str());
+                        ImGui::Text("额外选项: %s", a_name.c_str());
                         ImGui::Separator();
                         ImGui::PushItemWidth(250.0f);
                         ImGuiEx::CheckBox("Disabled", &Event.Disabled, T0);
@@ -403,7 +403,7 @@ namespace GTS {
                             ImGuiEx::CheckBox("Exclusive", &Event.Exclusive, T1);
                             ImGuiEx::ComboEx<LTriggerType_t>("Trigger Type", Event.Trigger, T2);
                             ImGuiEx::ComboEx<LBlockInputTypes_t>("Block Input", Event.BlockInput, T3);
-                            ImGui::InputFloat("Trigger After", &Event.Duration, 0.1f, 0.01f, "%.2f Seconds");
+                            ImGui::InputFloat("在此之后触发", &Event.Duration, 0.1f, 0.01f, "%.2f Seconds");
                             ImGuiEx::Tooltip(T4);
                             Event.Duration = std::clamp(Event.Duration, 0.0f, 10.0f);
                             ImGui::EndDisabled();

@@ -25,29 +25,29 @@ namespace GTS {
         ImUtil_Unique 
 		{
 
-            PSString T0 = "Enable/disable balance mode.";
-            PSString T1 = "Penalty multiplier to all size gain if balance mode is enabled.";
-            PSString T2 = "Shrink over time multiplier, works both in and out of combat. ";
-            PSString T3 = "When in combat, multiplies the shrink modifier above.";
-            PSString T4 = "Affects amount of size you lose when being hit.";
+            PSString T0 = "启用/禁用平衡模式。";
+            PSString T1 = "若启用平衡模式，所有体型增益的惩罚倍率。";
+            PSString T2 = "随时间缩小倍率，战斗内外均有效。 ";
+            PSString T3 = "战斗中，将上述缩小修正值乘以此倍率。";
+            PSString T4 = "影响受击时损失的体型量。";
 
             PSString THelp = "Balance mode makes it harder to gain size in general.\n"
                              "- Size-related damage scaling is reduced\n"
                              "- You constantly shrink on hit and out of combat.\n\n"
                              "- All attribute bonuses are 50%% weaker, and some configuration options are disabled.\n"
-                             "- Quest skipping is unavailable while Balance Mode is enabled.";
+                             "- 启用平衡模式时，无法跳过任务。";
 
-            if (ImGui::CollapsingHeader("Balance Mode", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("平衡模式", ImUtil::HeaderFlagsDefaultOpen)) {
 
-                ImGuiEx::HelpText("What is balance mode", THelp);
-                ImGuiEx::CheckBox("Enable Balance Mode", &Config::Balance.bBalanceMode, T0);
+                ImGuiEx::HelpText("什么是平衡模式", THelp);
+                ImGuiEx::CheckBox("启用平衡模式", &Config::Balance.bBalanceMode, T0);
 
                 ImGui::BeginDisabled(!Config::Balance.bBalanceMode);
 
-                ImGuiEx::SliderF("Size Gain Penalty", &Config::Balance.fBMSizeGainPenaltyMult, 1.0f, 10.0f, T1, "%.2fx");
-                ImGuiEx::SliderF("Shrink Rate", &Config::Balance.fBMShrinkRate, 0.01f, 10.0f, T2, "%.2fx");
-                ImGuiEx::SliderF("Shrink Rate Combat", &Config::Balance.fBMShrinkRateCombat, 0.01f, 1.0f, T3, "%.2fx");
-                ImGuiEx::SliderF("Shrink On Hit", &Config::Balance.fBMShrinkOnHitMult, 0.01f, 2.0f, T4, "%.2fx");
+                ImGuiEx::SliderF("体型增长惩罚", &Config::Balance.fBMSizeGainPenaltyMult, 1.0f, 10.0f, T1, "%.2fx");
+                ImGuiEx::SliderF("缩小速率", &Config::Balance.fBMShrinkRate, 0.01f, 10.0f, T2, "%.2fx");
+                ImGuiEx::SliderF("战斗中缩小速率", &Config::Balance.fBMShrinkRateCombat, 0.01f, 1.0f, T3, "%.2fx");
+                ImGuiEx::SliderF("受击缩小", &Config::Balance.fBMShrinkOnHitMult, 0.01f, 2.0f, T4, "%.2fx");
 
                 ImGui::EndDisabled();
 
@@ -64,13 +64,13 @@ namespace GTS {
             "- Lower values increase movement speed, but may cause foot sliding (ice skating).\n"
             "- Higher values better match model movement, but make large characters move slower.\n"
             "\n"
-            "Default: 1.0 (Recommended)";
+            "默认：1.0（推荐）";
 
-            if (ImGui::CollapsingHeader("Movement Speed", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("移动速度", ImUtil::HeaderFlagsDefaultOpen)) {
 
                 {
-                    ImGui::Text("Movement Speed Scaling");
-                    ImGuiEx::SliderF("Size Influence", &Config::Balance.fSizeSpeedPercentage, 0.3f, 1.0f, T0, "%.2fx");
+                    ImGui::Text("移动速度缩放");
+                    ImGuiEx::SliderF("体型影响", &Config::Balance.fSizeSpeedPercentage, 0.3f, 1.0f, T0, "%.2fx");
                 }
 
                 ImGui::Spacing();
@@ -80,13 +80,13 @@ namespace GTS {
 		{
 
             PSString T0 = "Controls how much character size affects animation speed.\n"
-            "Default: 1.0 (Recommended)";
+            "默认：1.0（推荐）";
 
-            if (ImGui::CollapsingHeader("Animation Speed", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("动画速度", ImUtil::HeaderFlagsDefaultOpen)) {
 
                 {
-                    ImGui::Text("Animation Speed Scaling");
-                    ImGuiEx::SliderF("Size Influence", &Config::Balance.fAnimSpeedInfluence, 0.1f, 1.0f, T0, "%.2fx");
+                    ImGui::Text("动画速度缩放");
+                    ImGuiEx::SliderF("体型影响", &Config::Balance.fAnimSpeedInfluence, 0.1f, 1.0f, T0, "%.2fx");
                 }
 
                 ImGui::Spacing();
@@ -98,28 +98,28 @@ namespace GTS {
         ImUtil_Unique 
 		{
 
-            PSString T0 = "Toggle whether the player should receive friendly size-related damage.";
-            PSString T1 = "Toggle whether followers should receive friendly size-related damage.";
-            PSString T2 = "Toggle whether the player and followers stagger / ragdoll due to others' size.";
-            PSString T3 = "Toggle whether other NPCs stagger / ragdoll due to others' size.";
+            PSString T0 = "切换玩家是否承受友方体型相关伤害。";
+            PSString T1 = "切换随从是否承受友方体型相关伤害。";
+            PSString T2 = "切换玩家和随从是否会因他人的体型而踉跄/布娃娃化。";
+            PSString T3 = "切换其他 NPC 是否会因他人的体型而踉跄 / 进入布娃娃状态。";
 
-            if (ImGui::CollapsingHeader("Misc Settings", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("杂项设置", ImUtil::HeaderFlagsDefaultOpen)) {
 
                 {
-                    ImGui::Text("Friendly Size Damage Immunity");
-                    ImGuiEx::CheckBox("For Player", &Config::Balance.bPlayerFriendlyImmunity, T0);
+                    ImGui::Text("友方体型伤害免疫");
+                    ImGuiEx::CheckBox("适用于玩家", &Config::Balance.bPlayerFriendlyImmunity, T0);
                     ImGui::SameLine();
-                    ImGuiEx::CheckBox("For Followers", &Config::Balance.bFollowerFriendlyImmunity, T1);
+                    ImGuiEx::CheckBox("适用于随从", &Config::Balance.bFollowerFriendlyImmunity, T1);
                 }
 
                 ImGui::Spacing();
 
                 {
 
-                    ImGui::Text("Size Based Stagger");
-                    ImGuiEx::CheckBox("Allow", &Config::Balance.bAllowOthersStagger, T3);
+                    ImGui::Text("基于体型的踉跄");
+                    ImGuiEx::CheckBox("允许", &Config::Balance.bAllowOthersStagger, T3);
                     ImGui::SameLine();
-                    ImGuiEx::CheckBox("Allow Friendly", &Config::Balance.bAllowFriendlyStagger, T2);
+                    ImGuiEx::CheckBox("允许友方", &Config::Balance.bAllowFriendlyStagger, T2);
 
                 }
 
@@ -131,10 +131,10 @@ namespace GTS {
         {
 
             PSString T1 = "Enable sharing of some player aquired perks with followers if they don't already have them.\n"
-                          "(Perks that affect maximum size are not shared)";
+                          "（影响最大体型的技能不共享）";
 
-            if (ImGui::CollapsingHeader("Perks", ImUtil::HeaderFlagsDefaultOpen)) {
-            	ImGuiEx::CheckBox("Share Perks With Followers", &Config::Balance.bSharePerks, T1);
+            if (ImGui::CollapsingHeader("技能", ImUtil::HeaderFlagsDefaultOpen)) {
+            	ImGuiEx::CheckBox("与随从共享技能", &Config::Balance.bSharePerks, T1);
                 ImGui::Spacing();
             }
         }
@@ -145,8 +145,8 @@ namespace GTS {
         ImUtil_Unique 
 		{
 
-            PSString T0 = "Change the formula used for all size gain.";
-            PSString T1 = "Adjust the global multiplier for all size gains and losses.";
+            PSString T0 = "更改所有体型增长所使用的公式。";
+            PSString T1 = "调整所有体型增长与缩小的全局倍率。";
 
             PSString THelp = "Size gain mode defines the way you gain maximum size.\n"
         					 "In normal mode the maximum size you can grow to is defined by:\n"
@@ -155,16 +155,16 @@ namespace GTS {
         					 "Mass based mode starts off at 1.0x scale and will allow you to grow up to your normal maximum skill based scale\n"
                              "(or if you have the perk to whatever you set max scale to) once you've absorbed enough things";
 
-            if (ImGui::CollapsingHeader("Size Options", ImUtil::HeaderFlagsDefaultOpen)) {
+            if (ImGui::CollapsingHeader("体型选项", ImUtil::HeaderFlagsDefaultOpen)) {
 
                 ImGuiEx::HelpText("What is this", THelp);
 
-                if (ImGuiEx::ComboEx<LSizeMode_t>("Size Gain Mode", Config::Balance.sSizeMode, T0)) {
+                if (ImGuiEx::ComboEx<LSizeMode_t>("体型增长模式", Config::Balance.sSizeMode, T0)) {
                     if (Config::Balance.sSizeMode == "kNormal") Config::Balance.fSpellEfficiency = 0.55f;
                     if (Config::Balance.sSizeMode == "kMassBased") Config::Balance.fSpellEfficiency = 0.33f;
                 }
 
-                ImGuiEx::SliderF("Efficiency Mult", &Config::Balance.fSpellEfficiency, 0.1f, 1.0f, T1, "%.2fx");
+                ImGuiEx::SliderF("效率倍率", &Config::Balance.fSpellEfficiency, 0.1f, 1.0f, T1, "%.2fx");
 
                 ImGui::Spacing();
             }
@@ -176,23 +176,23 @@ namespace GTS {
             PSString THelp = "Maximal Size isn't always determined only by these sliders\n"
                              "It is further affected by:\n"
                              "- Game Scale (SetScale)\n"
-                             "- Natural Size";
+                             "- 自然体型";
 
         	const bool HasPerk = Runtime::HasPerk(PlayerCharacter::GetSingleton(), Runtime::PERK.GTSPerkColossalGrowth);
             const bool Unlock = Persistent::UnlockMaxSizeSliders.value;
 
             std::string DisableReason = "";
             if (Config::Balance.bBalanceMode) {
-                DisableReason += "Balance Mode Active";
+                DisableReason += "平衡模式已启用";
             }
             else if (!HasPerk) {
-                DisableReason += "Missing Perk: \"Colossal Growth\"";
+                DisableReason += "缺少技能：“庞然增长”";
             }
             else if (!Unlock) {
-                DisableReason += "'gts unlimited' console command required";
+                DisableReason += "需要使用控制台命令 'gts unlimited'";
             }
 
-            if (ImGuiEx::ConditionalHeader("Size Limits", DisableReason, HasPerk && Unlock && !Config::Balance.bBalanceMode)) {
+            if (ImGuiEx::ConditionalHeader("体型上限", DisableReason, HasPerk && Unlock && !Config::Balance.bBalanceMode)) {
                 constexpr float Max = 255.0f;
                 constexpr float Min = 0.0f;
                 constexpr float InfSentinel = 1'000'000.0f;
@@ -200,7 +200,7 @@ namespace GTS {
                 const bool IsMassBased = Config::Balance.sSizeMode == "kMassBased";
                 const float MassLimit = get_max_scale(PlayerCharacter::GetSingleton());
 
-                ImGuiEx::HelpText("What is max size determined", THelp);
+                ImGuiEx::HelpText("最大体型如何决定", THelp);
 
                 {   // Player Size
                     float* Scale = &Config::Balance.fMaxPlayerSizeOverride;
@@ -217,10 +217,10 @@ namespace GTS {
                     else if (StoredAuto) {
                         float SkillBasedLimit = MassMode_GetValuesForMenu(PlayerCharacter::GetSingleton());
                         if (IsMassBased) {
-                            _Frmt = fmt::format("Mass Based [{:.2f}x] Max [{:.2f}x]", MassLimit, SkillBasedLimit);
+                            _Frmt = fmt::format("基于质量 [{:.2f}x] 最大 [{:.2f}x]", MassLimit, SkillBasedLimit);
                         }
                         else {
-                            _Frmt = fmt::format("Skill Based [{:.2f}x]", SkillBasedLimit);
+                            _Frmt = fmt::format("基于技能 [{:.2f}x]", SkillBasedLimit);
                         }
                     }
                     else {
@@ -230,11 +230,11 @@ namespace GTS {
                     std::string ToolTip = fmt::format(
                         "Change the maximum player size\n"
                         "Higher than {:.0f}x scale disables the limit entirely\n"
-                        "At 0.0x the limit is based on your skill level and perks.",
+                        "为 0.0x 时，上限取决于你的技能等级和已点技能。",
                         Max - 5.0f
                     );
 
-                    const bool Changed = ImGuiEx::SliderF("Max Player Size", &UIValue, Min, Max, ToolTip.c_str(), _Frmt.c_str());
+                    const bool Changed = ImGuiEx::SliderF("玩家体型上限", &UIValue, Min, Max, ToolTip.c_str(), _Frmt.c_str());
 
                     if (Changed) {
                         const bool WantsInf = UIValue >= (Max - 5.0f);
@@ -273,7 +273,7 @@ namespace GTS {
                         _Frmt = "Infinite";
                     }
                     else if (StoredAuto) {
-                        _Frmt = IsMassBased ? "Mass Based" : "Skill Based";
+                        _Frmt = IsMassBased ? "基于质量" : "按技能";
                     }
                     else {
                         _Frmt = "%.1fx";
@@ -282,11 +282,11 @@ namespace GTS {
                     std::string ToolTip = fmt::format(
                         "Change the maximum follower size\n"
                         "Higher than {:.0f}x scale disables the limit entirely\n"
-                        "At 0.0x scale the limit will be based on the follower's GTS Level and perks.",
+                        "倍率为 0.0x 时，上限将基于随从的 GTS 等级与技能。",
                         Max - 5.0f
                     );
 
-                    const bool Changed = ImGuiEx::SliderF("Max Follower Size", &UIValue, Min, Max, ToolTip.c_str(), _Frmt.c_str());
+                    const bool Changed = ImGuiEx::SliderF("随从最大体型", &UIValue, Min, Max, ToolTip.c_str(), _Frmt.c_str());
 
                     if (Changed) {
                         const bool WantsInf = UIValue >= (Max - 5.0f);
@@ -325,7 +325,7 @@ namespace GTS {
                         _Frmt = "Infinite";
                     }
                     else if (StoredAuto) {
-                        _Frmt = IsMassBased ? "Mass Based" : "Skill Based";
+                        _Frmt = IsMassBased ? "基于质量" : "按技能";
                     }
                     else {
                         _Frmt = "%.1fx";
@@ -334,11 +334,11 @@ namespace GTS {
                     std::string ToolTip = fmt::format(
                         "Change the maximum size for non-follower NPCs\n"
                         "Higher than {:.0f}x scale disables the limit entirely\n"
-                        "At 0.0x scale the limit will be based on the npc's GTS Level and perks.",
+                        "0.0x体型时上限基于NPC的GTS等级与技能。",
                         Max - 5.0f
                     );
 
-                    const bool Changed = ImGuiEx::SliderF("Max NPC Size", &UIValue, Min, Max, ToolTip.c_str(), _Frmt.c_str());
+                    const bool Changed = ImGuiEx::SliderF("NPC 最大体型", &UIValue, Min, Max, ToolTip.c_str(), _Frmt.c_str());
 
                     if (Changed) {
                         const bool WantsInf = UIValue >= (Max - 5.0f);
@@ -374,36 +374,36 @@ namespace GTS {
             PSString T0 = "Decreases Health Regeneration, making enemies easier to damage\n"
                         "- Needed because at large sizes, enemies can outheal the damage they receive\n"
                         "- Reduces healing received from passive health regen based on the size\n"
-                        "- Affects all NPCs, but not the player";
+                        "- 影响所有NPC，但不影响玩家";
 
             PSString T1 = "Decreases Health Regeneration for the Player\n"
                         "- Reduces healing received from passive health regen based on the player's current size\n"
-                        "- Affects only the player";
-            if (ImGui::CollapsingHeader("Reduce healing based on size", ImUtil::HeaderFlagsDefaultOpen)) {
+                        "- 仅影响玩家";
+            if (ImGui::CollapsingHeader("根据体型降低治疗效果", ImUtil::HeaderFlagsDefaultOpen)) {
                 ImGuiEx::CheckBox("Enemies/Followers", &Config::Balance.bReducedHealthRegeneration_NPC, T0);
                 ImGui::SameLine();
-                ImGuiEx::CheckBox("Player", &Config::Balance.bReducedHealthRegeneration_PC, T1);
+                ImGuiEx::CheckBox("玩家", &Config::Balance.bReducedHealthRegeneration_PC, T1);
             }
         }
         ImUtil_Unique 
 		{
 
-            PSString T0 = "Changes the amount of damage size-related actions do.";
-            PSString T1 = "Changes the amount of damage increase regular melee and magic atacks gain.";
-            PSString T2 = "Adjust the speed at which you gain size-related experience.";
-            PSString T3 = "Change the ammount of carry weight capacity gained based on your size.";
+            PSString T0 = "改变体型相关动作造成的伤害量。";
+            PSString T1 = "更改普通近战与魔法攻击获得的伤害提升量。";
+            PSString T2 = "调整获得体型相关经验的速度。";
+            PSString T3 = "根据你的体型，改变所获得的负重上限增量。";
             PSString T4 = "Changes size-based damage scaling to be less powerful.\n"
                         "- By default, damage scales linearly with size difference\n"
                         "- When enabled, scaling becomes non-linear\n"
-                        "- Larger size differences still increase damage, but with diminishing returns";
+                        "- 体型差越大，伤害仍会越高，但收益会逐渐递减";
             
 
-            if (ImGuiEx::ConditionalHeader("Multipiers", "Balance Mode Active", true)) {
-                ImGuiEx::CheckBox("Reduced Size-Related Damage Scaling", &Config::Balance.bReducedSizeDamage, T4);
-                ImGuiEx::SliderF("Size-Related Damage Multiplier", &Config::Balance.fSizeDamageMult, 0.02f, 2.0f, T0, "%.2fx");
-                ImGuiEx::SliderF("Weapon/Magic Damage Multiplier", &Config::Balance.fStatBonusDamageMult, 0.02f, 2.0f, T1, "%.2fx");
-                ImGuiEx::SliderF("Carry Weight Multiplier", &Config::Balance.fStatBonusCarryWeightMult, 0.02f, 2.0f, T3, "%.2fx");
-                ImGuiEx::SliderF("Experience Multiplier", &Config::Balance.fExpMult, 0.02f, 5.0f, T2, "%.2fx");
+            if (ImGuiEx::ConditionalHeader("倍率", "平衡模式已启用", true)) {
+                ImGuiEx::CheckBox("降低体型相关伤害缩放", &Config::Balance.bReducedSizeDamage, T4);
+                ImGuiEx::SliderF("体型相关伤害倍率", &Config::Balance.fSizeDamageMult, 0.02f, 2.0f, T0, "%.2fx");
+                ImGuiEx::SliderF("武器/魔法伤害倍率", &Config::Balance.fStatBonusDamageMult, 0.02f, 2.0f, T1, "%.2fx");
+                ImGuiEx::SliderF("负重倍率", &Config::Balance.fStatBonusCarryWeightMult, 0.02f, 2.0f, T3, "%.2fx");
+                ImGuiEx::SliderF("经验倍率", &Config::Balance.fExpMult, 0.02f, 5.0f, T2, "%.2fx");
             }
         }
     }
