@@ -24,7 +24,7 @@ namespace GTS {
 			this->power = std::min(effect->magnitude, 3.0f);
 			this->time_mult = 1.25f / this->power;
 		}
-		Cprint("Absorb Power:{}", this->power);
+		Cprint("吸收力量:{}", this->power);
 		if (!IsEssential_WithIcons(caster, target)) {
 			StaggerActor(caster, target, 0.25f * get_scale_difference(caster, target, SizeType::VisualScale, true, false));
 			target->Attacked(caster);
