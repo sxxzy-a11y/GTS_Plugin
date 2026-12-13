@@ -74,22 +74,22 @@ struct InputEvent_t {
 
 namespace Strings::Keybinds {
 	constexpr PSString CategoryNames[] = {
-		"Default",
-		"Menu / UI",
-		"Vore",
-		"Hugs",
-		"Thighs",
-		"Grabs",
-		"(Grabs) Breasts",
-		"(Grabs) Play",
-		"Stomps",
-		"Kicks / Swipes",
-		"Movement",
-		"Crush",
-		"(Grabs) Cleavage",
-		"Camera",
-		"Abilities / Perks",
-		"Other"
+		"默认",
+		"菜单 / 界面",
+		"丸吞",
+		"拥抱",
+		"大腿",
+		"抓取",
+		"（抓取）胸部",
+		"(抓取) 互动",
+		"践踏",
+		"踢击 / 横扫",
+		"移动",
+		"碾压",
+		"（抓取）乳沟",
+		"镜头",
+		"能力 / 技能",
+		"其他"
 	};
 
 	static_assert(std::size(CategoryNames) == static_cast<size_t>(LInputCategory_t::kTotal));
@@ -136,8 +136,8 @@ namespace GTS {
 	    {
 	        .UICategory    = LInputCategory_t::kMenu,
 		    .AdvFeature    = false,
-		    .UIName        = "Settings Menu",
-		    .UIDescription = "Open this window, you can alternatively disable this keybind and use the \"gts menu\" console command to open it again.",
+		    .UIName        = "设置菜单",
+		    .UIDescription = "打开此窗口，也可禁用此按键，改用控制台命令 \"gts menu\" 再次打开。",
             .Event = {
 		        .Event      = "OpenModSettings",
 		        .Keys       = {"F1"},
@@ -148,8 +148,8 @@ namespace GTS {
         {
 	        .UICategory    = LInputCategory_t::kMenu,
 		    .AdvFeature    = false,
-		    .UIName        = "Skill Tree",
-		    .UIDescription = "Open the skill tree if \"Custom Skills Framework\" is Installed",
+		    .UIName        = "技能树",
+		    .UIDescription = "若已安装 \"Custom Skills Framework\"，则打开技能树",
 			.Event = {
 		        .Event      = "OpenSkillTree",
 		        .Keys       = {"F4"},
@@ -160,8 +160,8 @@ namespace GTS {
 		{
 	        .UICategory    = LInputCategory_t::kMenu,
 		    .AdvFeature    = true,
-		    .UIName        = "Debug Menu",
-		    .UIDescription = "Open the debug menu.",
+		    .UIName        = "调试菜单",
+		    .UIDescription = "打开调试菜单。",
 			.Event = {
 				.Event      = "OpenDebugMenu",
 				.Keys       = {"LCONTROL", "LSHIFT", "F12"},
@@ -172,8 +172,8 @@ namespace GTS {
         {
 	        .UICategory    = LInputCategory_t::kMenu,
 		    .AdvFeature    = false,
-		    .UIName        = "Quick Stats",
-		    .UIDescription = "Show brief size info for the player and current followers.",
+		    .UIName        = "快速状态",
+		    .UIDescription = "显示玩家与当前随从的简要体型信息。",
 			.Event = {
                 .Event      = "ShowQuickStats",
                 .Keys       = {"F3"},
@@ -183,8 +183,8 @@ namespace GTS {
         {
 	        .UICategory    = LInputCategory_t::kMenu,
 		    .AdvFeature    = true,
-		    .UIName        = "Size Report",
-		    .UIDescription = "Prints NPC/Player debug information in the console.",
+		    .UIName        = "体型报告",
+		    .UIDescription = "在控制台打印NPC/玩家调试信息。",
 			.Event = {
                 .Event      = "DebugReport",
                 .Keys       = {"RCONTROL"},
@@ -199,8 +199,8 @@ namespace GTS {
 		{
 	        .UICategory    = LInputCategory_t::kVore,
 		    .AdvFeature    = false,
-		    .UIName        = "Start Fast Vore",
-		    .UIDescription = "Start the basic vore action (Standing Only).",
+		    .UIName        = "开始快速丸吞",
+		    .UIDescription = "开始基础丸吞动作（仅限站立）。",
 			.Event = {
 		        .Event      = "FastVore",
 		        .Keys       = {"LSHIFT", "V"},
@@ -211,8 +211,8 @@ namespace GTS {
 		{
 	        .UICategory    = LInputCategory_t::kVore,
 		    .AdvFeature    = false,
-		    .UIName        = "Start Slow Vore",
-		    .UIDescription = "Start the basic vore action.",
+		    .UIName        = "开始缓慢丸吞",
+		    .UIDescription = "开始基础丸吞动作。",
 			.Event = {
 		        .Event      = "Vore",
 		        .Keys       = {"LSHIFT", "V"},
@@ -223,8 +223,8 @@ namespace GTS {
         {
 	        .UICategory    = LInputCategory_t::kVore,
 		    .AdvFeature    = false,
-		    .UIName        = "Start Vore (Player)",
-		    .UIDescription = "Starts the basic vore action with the player as the target.",
+		    .UIName        = "开始丸吞（玩家）",
+		    .UIDescription = "以玩家为目标，开始基础丸吞动作。",
 			.Event = {
 		        .Event      = "PlayerVore",
 		        .Keys       = {"LSHIFT", "V"},
@@ -241,8 +241,8 @@ namespace GTS {
 		{
 	        .UICategory    = LInputCategory_t::kStomp,
 		    .AdvFeature    = false,
-		    .UIName        = "Start L. Stomp",
-		    .UIDescription = "Start a light stomp action.",
+		    .UIName        = "开始轻踩踏",
+		    .UIDescription = "开始轻踩踏动作。",
 			.Event = {
 		        .Event      = "Stomp",
 		        .Keys       = {"LSHIFT", "E"},
@@ -252,8 +252,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kStomp,
 			.AdvFeature    = false,
-			.UIName        = "Start H. Stomp",
-			.UIDescription = "Start a heavy stomp action.",
+			.UIName        = "开始重踩踏",
+			.UIDescription = "开始重践踏动作。",
 			.Event = {
 		        .Event      = "Strong_Stomp",
 		        .Keys       = {"LSHIFT", "E"},
@@ -264,8 +264,8 @@ namespace GTS {
 		{
 			.UICategory    = LInputCategory_t::kStomp,
 			.AdvFeature    = false,
-			.UIName        = "Start Trample",
-			.UIDescription = "Start a trample action.",
+			.UIName        = "开始践踏",
+			.UIDescription = "开始踩踏动作。",
 			.Event = {
 		        .Event      = "Trample",
 		        .Keys       = {"LSHIFT", "E"},
@@ -283,8 +283,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kThighs,
 			.AdvFeature    = false,
-			.UIName        = "Start Thigh-Crush",
-			.UIDescription = "Start the thigh crush action.",
+			.UIName        = "开始大腿碾压",
+			.UIDescription = "开始大腿碾压动作。",
 			.Event = {
 		        .Event      = "ThighCrush",
 		        .Keys       = {"LSHIFT", "W", "C"},
@@ -294,8 +294,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kThighs,
 			.AdvFeature    = false,
-			.UIName        = "Thigh-Crush Attack",
-			.UIDescription = "Perform a thigh crush attack / kill action.",
+			.UIName        = "大腿碾压攻击",
+			.UIDescription = "执行大腿碾压攻击/击杀动作。",
 			.Event = {
 		        .Event      = "ThighCrushKill",
 		        .Keys       = {"LMB"},
@@ -305,8 +305,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kThighs,
 			.AdvFeature    = false,
-			.UIName        = "Thigh-Crush Exit",
-			.UIDescription = "Exit thigh crush mode.",
+			.UIName        = "退出大腿碾压",
+			.UIDescription = "退出大腿碾压模式。",
 			.Event = {
 		        .Event      = "ThighCrushSpare",
 		        .Keys       = {"W"},
@@ -322,8 +322,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kThighs,
 			.AdvFeature    = false,
-			.UIName        = "Start Thigh-Sandwich",
-			.UIDescription = "Start the thigh sandwich action.",
+			.UIName        = "开始大腿三明治",
+			.UIDescription = "开始大腿三明治动作。",
 			.Event = {
 		        .Event      = "ThighSandwichEnter",
 		        .Keys       = {"LSHIFT", "C"},
@@ -333,8 +333,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kThighs,
 			.AdvFeature    = false,
-			.UIName        = "Start Thigh-Sandwich (Player)",
-			.UIDescription = "Starts the thigh sandwich action with the player as the target.",
+			.UIName        = "开始大腿三明治（玩家）",
+			.UIDescription = "以玩家为目标，开始大腿三明治动作。",
 			.Event = {
 		        .Event      = "PlayerThighSandwichEnter",
 		        .Keys       = {"LSHIFT", "C"},
@@ -347,8 +347,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kThighs,
 			.AdvFeature    = false,
-			.UIName        = "Thigh-Sandwich H. Attack",
-			.UIDescription = "Perform a heavy attack while in thigh sandwich mode.",
+			.UIName        = "大腿三明治重击",
+			.UIDescription = "在大腿三明治模式下执行重击。",
 			.Event = {
 		        .Event      = "ThighSandwichAttackHeavy",
 		        .Keys       = {"LMB"},
@@ -360,8 +360,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kThighs,
 			.AdvFeature    = false,
-			.UIName        = "Thigh-Sandwich L. Attack",
-			.UIDescription = "Perform a light attack while in thigh sandwich mode.",
+			.UIName        = "大腿三明治轻击",
+			.UIDescription = "在大腿三明治模式下执行轻击。",
 			.Event = {
 		        .Event      = "ThighSandwichAttack",
 		        .Keys       = {"LMB"},
@@ -372,8 +372,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kThighs,
 			.AdvFeature    = false,
-			.UIName        = "Thigh-Sandwich Exit",
-			.UIDescription = "Exit thigh sandwich mode.",
+			.UIName        = "退出大腿三明治",
+			.UIDescription = "退出大腿三明治模式。",
 			.Event = {
 		        .Event      = "ThighSandwichExit",
 		        .Keys       = {"W"},
@@ -390,8 +390,8 @@ namespace GTS {
 		{
 			.UICategory = LInputCategory_t::kThighs,
 			.AdvFeature = false,
-			.UIName = "Thigh-Sandwich Butt Start",
-			.UIDescription = "Enter thigh-sandwich butt mode.",
+			.UIName = "开始大腿三明治臀部模式",
+			.UIDescription = "进入大腿三明治臀部模式。",
 			.Event = {
 				.Event = "SandwichButtStart",
 				.Keys = {"LSHIFT", "H"},
@@ -401,8 +401,8 @@ namespace GTS {
 		{
 			.UICategory = LInputCategory_t::kThighs,
 			.AdvFeature = false,
-			.UIName = "Thigh-Sandwich Butt Stop",
-			.UIDescription = "Exit thigh-sandwich butt mode.",
+			.UIName = "停止大腿三明治臀部模式",
+			.UIDescription = "退出大腿三明治臀部模式。",
 			.Event = {
 				.Event = "SandwichButtStop",
 				.Keys = {"LSHIFT", "H"},
@@ -412,8 +412,8 @@ namespace GTS {
 		{
 			.UICategory = LInputCategory_t::kThighs,
 			.AdvFeature = false,
-			.UIName = "Thigh-Sandwich Butt Attack H.",
-			.UIDescription = "Perform a heavy butt attack while in thigh-sandwich butt mode.",
+			.UIName = "大腿三明治臀部重击",
+			.UIDescription = "在大腿三明治臀部模式下进行臀部重击。",
 			.Event = {
 				.Event = "SandwichHeavyAttack",
 				.Keys       = {"LMB"},
@@ -426,8 +426,8 @@ namespace GTS {
 		{
 			.UICategory = LInputCategory_t::kThighs,
 			.AdvFeature = false,
-			.UIName = "Thigh-Sandwich Butt Attack L.",
-			.UIDescription = "Perform a light butt attack while in thigh-sandwich butt mode.",
+			.UIName = "大腿三明治臀部轻击",
+			.UIDescription = "在大腿三明治臀部模式下进行臀部轻击。",
 			.Event = {
 				.Event = "SandwichLightAttack",
 				.Keys = {"LMB"},
@@ -438,8 +438,8 @@ namespace GTS {
 		{
 			.UICategory = LInputCategory_t::kThighs,
 			.AdvFeature = false,
-			.UIName = "Thigh-Sandwich Grow",
-			.UIDescription = "Grow in size while in thigh-sandwich butt mode. Requires perk.",
+			.UIName = "大腿三明治成长",
+			.UIDescription = "在大腿三明治臀部模式中增长体型。需要技能。",
 			.Event = {
 				.Event = "SandwichGrowth",
 				.Keys = {"W"},
@@ -449,8 +449,8 @@ namespace GTS {
 		{
 			.UICategory = LInputCategory_t::kThighs,
 			.AdvFeature = false,
-			.UIName = "Thigh-Sandwich Grind Start",
-			.UIDescription = "Perform a continious grinding action on the NPC being butt-sandwiched.",
+			.UIName = "开始大腿三明治研磨",
+			.UIDescription = "对被臀部夹住的 NPC 持续进行研磨动作。",
 			.Event = {
 				.Event = "SandwichGrindStart",
 				.Keys = {"S"},
@@ -460,8 +460,8 @@ namespace GTS {
 		{
 			.UICategory = LInputCategory_t::kThighs,
 			.AdvFeature = false,
-			.UIName = "Thigh-Sandwich Grind Stop",
-			.UIDescription = "Stop grinding the butt-sandwichiched NPC.",
+			.UIName = "停止大腿三明治研磨",
+			.UIDescription = "停止研磨被臀部夹住的 NPC。",
 			.Event = {
 				.Event = "SandwichGrindStop",
 				.Keys = {"S"},
@@ -472,8 +472,8 @@ namespace GTS {
 		{
 			.UICategory = LInputCategory_t::kThighs,
 			.AdvFeature = false,
-			.UIName = "Thigh-Sandwich Unbirth/Vore",
-			.UIDescription = "Vore the butt-sandwiched NPC.",
+			.UIName = "大腿三明治胎内回归/丸吞",
+			.UIDescription = "丸吞被臀部夹住的 NPC。",
 			.Event = {
 				.Event = "SandwichUB",
 				.Keys = {"V"},
@@ -489,8 +489,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kKickSwipe,
 			.AdvFeature    = false,
-			.UIName        = "Start L. Kick",
-			.UIDescription = "Perform a light kick.",
+			.UIName        = "开始轻踢",
+			.UIDescription = "施展一次轻踢。",
 			.Event = {
 		        .Event      = "LightKick",
 		        .Keys       = {"LALT", "E"},
@@ -500,8 +500,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kKickSwipe,
 			.AdvFeature    = false,
-			.UIName        = "Start H. Kick",
-			.UIDescription = "Perform a heavy kick.",
+			.UIName        = "开始重踢",
+			.UIDescription = "施展一次重踢。",
 			.Event = {
 		        .Event      = "HeavyKick_High",
 		        .Keys       = {"LALT", "E"},
@@ -512,8 +512,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kKickSwipe,
 			.AdvFeature    = false,
-			.UIName        = "Start H. Low Kick",
-			.UIDescription = "Perform an alternative variant of the heavy kick.",
+			.UIName        = "开始重型低踢",
+			.UIDescription = "施展重踢的另一种变体。",
 			.Event = {
 		        .Event      = "HeavyKick_Low",
 		        .Keys       = {"LALT", "E"},
@@ -529,8 +529,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kMovement,
 			.AdvFeature    = false,
-			.UIName        = "Toggle Crawl (Player)",
-			.UIDescription = "Swap between the regular sneak animations or an alternative crawl ones.",
+			.UIName        = "切换爬行（玩家）",
+			.UIDescription = "在常规潜行动画与替代爬行动画之间切换。",
 			.Event = {
 		        .Event      = "TogglePlayerCrawl",
 		        .Keys       = {"NUMPAD1"},
@@ -539,8 +539,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kMovement,
 			.AdvFeature    = false,
-			.UIName        = "Toggle Crawl (Followers)",
-			.UIDescription = "Swap between the regular sneak animations or an alternative crawl ones.",
+			.UIName        = "切换爬行（随从）",
+			.UIDescription = "在常规潜行动画与替代爬行动画之间切换。",
 			.Event = {
 		        .Event      = "ToggleFollowerCrawl",
 		        .Keys       = {"NUMPAD3"},
@@ -549,8 +549,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kKickSwipe,
 			.AdvFeature    = false,
-			.UIName        = "Start Swipe L. ",
-			.UIDescription = "Perform a light swipe attack (only works when sneaking / crawling).",
+			.UIName        = "开始轻横扫 ",
+			.UIDescription = "执行轻挥击攻击（仅在潜行/爬行时有效）。",
 			.Event = {
 		        .Event      = "LightSwipe",
 		        .Keys       = {"LALT", "E"},
@@ -560,8 +560,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kKickSwipe,
 			.AdvFeature    = false,
-			.UIName        = "Start Swipe H.",
-			.UIDescription = "Perform a light swipe attack (only works when sneaking / crawling).",
+			.UIName        = "开始重横扫",
+			.UIDescription = "执行轻挥击攻击（仅在潜行/爬行时有效）。",
 			.Event = {
 		        .Event      = "HeavySwipe",
 		        .Keys       = {"LALT", "E"},
@@ -577,8 +577,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCleavage,
 			.AdvFeature    = false,
-			.UIName        = "Start Cleavage Mode",
-			.UIDescription = "Enter cleavage mode (Requires an NPC to be placed there first).",
+			.UIName        = "进入双峰模式",
+			.UIDescription = "进入双峰模式（需要先将一名 NPC 放入其中）。",
 			.Event = {
 		        .Event      = "CleavageEnter",
 		        .Keys       = {"LSHIFT", "H"},
@@ -587,8 +587,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCleavage,
 			.AdvFeature    = false,
-			.UIName        = "Exit Cleavage Mode",
-			.UIDescription = "Exit cleavage mode and return to breast hold mode.",
+			.UIName        = "退出乳沟模式",
+			.UIDescription = "退出双峰模式，回到胸部抱持模式。",
 			.Event = {
 		        .Event      = "CleavageExit",
 		        .Keys       = {"RMB"},
@@ -598,8 +598,8 @@ namespace GTS {
 		{
 			.UICategory    = LInputCategory_t::kCleavage,
 			.AdvFeature    = false,
-			.UIName        = "Cleavage L. Attack",
-			.UIDescription = "Perform a light attack.",
+			.UIName        = "双峰轻攻击",
+			.UIDescription = "进行轻击。",
 			.Event = {
 		        .Event      = "CleavageLightAttack",
 		        .Keys       = {"LMB"},
@@ -611,8 +611,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCleavage,
 			.AdvFeature    = false,
-			.UIName        = "Cleavage H. Attack",
-			.UIDescription = "Perform a heavy attack.",
+			.UIName        = "双峰重击",
+			.UIDescription = "进行重击。",
 			.Event = {
 		        .Event      = "CleavageHeavyAttack",
 		        .Keys       = {"LMB"},
@@ -625,8 +625,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCleavage,
 			.AdvFeature    = false,
-			.UIName        = "Cleavage Suffocate",
-			.UIDescription = "Perform a cleavage suffocation attack / action.",
+			.UIName        = "双峰窒息",
+			.UIDescription = "施展双峰窒息攻击/动作。",
 			.Event = {
 		        .Event      = "CleavageSuffocate",
 		        .Keys       = {"W"},
@@ -636,8 +636,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCleavage,
 			.AdvFeature    = false,
-			.UIName        = "Cleavage Absorb",
-			.UIDescription = "Absorb (and kill) the held NPC.",
+			.UIName        = "双峰吸收",
+			.UIDescription = "吸收（并杀死）被抓住的 NPC。",
 			.Event = {
 		        .Event      = "CleavageAbsorb",
 		        .Keys       = {"S"},
@@ -647,8 +647,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCleavage,
 			.AdvFeature    = false,
-			.UIName        = "Cleavage Vore",
-			.UIDescription = "Vore/Eat the held NPC.",
+			.UIName        = "双峰丸吞",
+			.UIDescription = "丸吞/吃掉所抓的 NPC。",
 			.Event = {
 		        .Event      = "CleavageVore",
 		        .Keys       = {"V"},
@@ -658,8 +658,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCleavage,
 			.AdvFeature    = false,
-			.UIName        = "Cleavage Strangle",
-			.UIDescription = "Perform a cleavage strangle attack / action.",
+			.UIName        = "乳沟绞杀",
+			.UIDescription = "执行双峰勒紧攻击/动作。",
 			.Event = {
 		        .Event      = "CleavageDOT",
 		        .Keys       = {"E"},
@@ -673,8 +673,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kHugs,
 			.AdvFeature    = false,
-			.UIName        = "Start Hug",
-			.UIDescription = "Start a hug action and enter hug mode.",
+			.UIName        = "开始拥抱",
+			.UIDescription = "开始拥抱动作并进入拥抱模式。",
 			.Event = {
 		        .Event      = "HugAttempt",
 		        .Keys       = {"LSHIFT", "H"},
@@ -684,8 +684,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kHugs,
 			.AdvFeature    = false,
-			.UIName        = "Start Hug (Player)",
-			.UIDescription = "Start a hug action and enter hug mode with the player as the target.",
+			.UIName        = "开始拥抱（玩家）",
+			.UIDescription = "以玩家为目标，开始拥抱动作并进入拥抱模式。",
 			.Event = {
 		        .Event      = "HugPlayer",
 		        .Keys       = {"LSHIFT", "H"},
@@ -697,8 +697,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kHugs,
 			.AdvFeature    = false,
-			.UIName        = "Hug Shrink",
-			.UIDescription = "Perform a hug shrink attack / action.",
+			.UIName        = "拥抱缩小",
+			.UIDescription = "施展拥抱缩小攻击/动作。",
 			.Event = {
 		        .Event      = "HugShrink",
 		        .Keys       = {"LMB"},
@@ -709,8 +709,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kHugs,
 			.AdvFeature    = false,
-			.UIName        = "Hug Heal",
-			.UIDescription = "Perform a hug heal action.",
+			.UIName        = "拥抱治疗",
+			.UIDescription = "执行拥抱治疗动作。",
 			.Event = {
 		        .Event      = "HugHeal",
 		        .Keys       = {"LMB"},
@@ -722,8 +722,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kHugs,
 			.AdvFeature    = false,
-			.UIName        = "Hug Crush",
-			.UIDescription = "Perfom a hug crush action (will kill the held target).",
+			.UIName        = "拥抱碾压",
+			.UIDescription = "执行拥抱碾压动作（将杀死被抱住的目标）。",
 			.Event = {
 		        .Event      = "HugCrush",
 		        .Keys       = {"S"},
@@ -732,8 +732,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kHugs,
 			.AdvFeature    = false,
-			.UIName        = "Hug Exit / Release",
-			.UIDescription = "Release the held NPC / target and exit hug mode.",
+			.UIName        = "退出拥抱 / 释放",
+			.UIDescription = "释放抱住的 NPC / 目标并退出拥抱模式。",
 			.Event = {
 		        .Event      = "HugRelease",
 		        .Keys       = {"RMB"},
@@ -749,8 +749,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCrush,
 			.AdvFeature    = false,
-			.UIName        = "Start Quick Crush",
-			.UIDescription = "Start an untargeted butt / breast crush action.",
+			.UIName        = "开始快速碾压",
+			.UIDescription = "开始无目标的臀部/胸部碾压动作。",
 			.Event = {
 		        .Event      = "QuickButtCrushStart",
 		        .Keys       = {"LSHIFT", "B"},
@@ -761,8 +761,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCrush,
 			.AdvFeature    = false,
-			.UIName        = "Start Targeted Crush",
-			.UIDescription = "Start a targeted butt / breast crush action and enter crush mode.",
+			.UIName        = "开始瞄准碾压",
+			.UIDescription = "开始瞄准臀部/胸部碾压动作并进入碾压模式。",
 			.Event = {
 		        .Event      = "ButtCrushStart",
 		        .Keys       = {"LSHIFT", "B"},
@@ -772,8 +772,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCrush,
 			.AdvFeature    = false,
-			.UIName        = "Start Targeted Crush (Player)",
-			.UIDescription = "Start a targeted butt / breast crush action with the player as the target and enter crush mode.",
+			.UIName        = "开始瞄准碾压（玩家）",
+			.UIDescription = "以玩家为目标，开始定向臀部/双峰碾压动作，并进入碾压模式。",
 			.Event = {
 		        .Event      = "ButtCrushStart_Player",
 		        .Keys       = {"LSHIFT", "B"},
@@ -785,8 +785,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCrush,
 			.AdvFeature    = false,
-			.UIName        = "Crush Grow",
-			.UIDescription = "Perform a grow action while in crush mode.",
+			.UIName        = "碾压成长",
+			.UIDescription = "在碾压模式中进行增长动作。",
 			.Event = {
 		        .Event      = "ButtCrushGrow",
 		        .Keys       = {"W"},
@@ -796,8 +796,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCrush,
 			.AdvFeature    = false,
-			.UIName        = "Crush Attack",
-			.UIDescription = "Peform a crush attack, this will also exit crush mode.",
+			.UIName        = "碾压攻击",
+			.UIDescription = "执行碾压攻击，同时退出碾压模式。",
 			.Event = {
 		        .Event      = "ButtCrushAttack",
 		        .Keys       = {"LMB"},
@@ -812,8 +812,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kMovement,
 			.AdvFeature    = false,
-			.UIName        = "Enter Prone",
-			.UIDescription = "Enter Prone mode (only possible if already sneaking / crawling.",
+			.UIName        = "进入俯卧状态",
+			.UIDescription = "进入匍匐模式（仅当已处于潜行/爬行状态时可用）。",
 			.Event = {
 		        .Event      = "SBO_ToggleProne",
 		        .Keys       = {"X"},
@@ -825,8 +825,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kMovement,
 			.AdvFeature    = false,
-			.UIName        = "Prone Dive (Standing)",
-			.UIDescription = "Enter prone mode by diving to the ground while not sneaking / crawling.",
+			.UIName        = "匍匐扑倒（站立状态）",
+			.UIDescription = "在非潜行/爬行状态下扑倒到地面，进入俯卧模式。",
 			.Event = {
 		        .Event      = "SBO_ToggleDive_Standing",
 		        .Keys       = {"W", "S"},
@@ -838,8 +838,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kMovement,
 			.AdvFeature    = false,
-			.UIName        = "Prone Dive (Sneaking)",
-			.UIDescription = "Enter prone mode by diving to the ground while sneaking / crawling.",
+			.UIName        = "俯卧扑倒（潜行）",
+			.UIDescription = "在潜行/爬行时扑倒在地，进入匍匐模式。",
 			.Event = {
 		        .Event      = "SBO_ToggleDive_Sneak",
 		        .Keys       = {"W", "S"},
@@ -856,8 +856,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrab,
 			.AdvFeature    = false,
-			.UIName        = "Start Grab",
-			.UIDescription = "Start a grab action and enter grab mode.",
+			.UIName        = "开始抓取",
+			.UIDescription = "开始抓取动作并进入抓取模式。",
 			.Event = {
 		        .Event      = "GrabOther",
 		        .Keys       = {"F"},
@@ -868,8 +868,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrab,
 			.AdvFeature    = false,
-			.UIName        = "Start Grab (Player)",
-			.UIDescription = "Start a grab action and enter grab mode with the player as the target.",
+			.UIName        = "开始抓取（玩家）",
+			.UIDescription = "开始抓取动作，以玩家为目标进入抓取模式。",
 			.Event = {
 		        .Event      = "GrabPlayer",
 		        .Keys       = {"F"},
@@ -881,8 +881,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrab,
 			.AdvFeature    = false,
-			.UIName        = "Grab Attack",
-			.UIDescription = "Perform a grab crush attack on a held character.",
+			.UIName        = "抓取攻击",
+			.UIDescription = "对被抓角色执行抓取碾压攻击。",
 			.Event = {
 				.Event      = "GrabAttack",
 		        .Keys       = {"E"},
@@ -894,8 +894,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrab,
 			.AdvFeature    = false,
-			.UIName        = "Grab Vore",
-			.UIDescription = "Vore the held character.",
+			.UIName        = "抓取丸吞",
+			.UIDescription = "丸吞被抓住的角色。",
 			.Event = {
 		        .Event      = "GrabVore",
 		        .Keys       = {"V"},
@@ -906,8 +906,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrab,
 			.AdvFeature    = false,
-			.UIName        = "Grab Throw",
-			.UIDescription = "Throw the held character and exit grab mode.",
+			.UIName        = "抓取投掷",
+			.UIDescription = "扔出被抓住的角色并退出抓取模式。",
 			.Event = {
 		        .Event      = "GrabThrow",
 		        .Keys       = {"X"},
@@ -918,8 +918,8 @@ namespace GTS {
         {
 		    .UICategory    = LInputCategory_t::kGrab,
 			.AdvFeature    = false,
-			.UIName        = "Grab Exit / Release",
-			.UIDescription = "Drop the held character and exit grab mode.",
+			.UIName        = "退出抓取 / 释放",
+			.UIDescription = "放下被抓住的角色并退出抓取模式。",
 			.Event = {
 		        .Event      = "GrabRelease",
 		        .Keys       = {"RMB"},
@@ -934,7 +934,7 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kBreats,
 			.AdvFeature    = false,
-			.UIName        = "Breasts Place",
+			.UIName        = "放入胸部",
 			.UIDescription = "Place the held character between the holder's breasts.\n(This leaves grab mode, so you can grab another NPC while having another between breasts)",
 			.Event = {
 		        .Event      = "BreastsPut",
@@ -945,8 +945,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kBreats,
 			.AdvFeature    = false,
-			.UIName        = "Breasts Remove",
-			.UIDescription = "Remove the placed character from the holder's breasts.",
+			.UIName        = "从双峰中取出",
+			.UIDescription = "将放入的角色从持有者的双峰中取出。",
 			.Event = {
 		        .Event      = "BreastsRemove",
 		        .Keys       = {"LSHIFT", "B"},
@@ -962,8 +962,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "Start GrabPlay",
-			.UIDescription = "Enter grab play mode with the held character.",
+			.UIName        = "开始抓取互动",
+			.UIDescription = "与被抓角色进入抓取互动模式。",
 			.Event = {
 		        .Event      = "GrabPlay_Start",
 		        .Keys       = {"LSHIFT", "H"},
@@ -975,8 +975,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "Exit GrabPlay",
-			.UIDescription = "Exit grab play mode.",
+			.UIName        = "退出抓取互动",
+			.UIDescription = "退出抓取互动模式。",
 			.Event = {
 		        .Event      = "GrabPlay_Exit",
 		        .Keys       = {"LSHIFT","H"},
@@ -988,8 +988,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "GrabPlay Crush",
-			.UIDescription = "Perform a crush attack.",
+			.UIName        = "抓取互动碾压",
+			.UIDescription = "执行碾压攻击。",
 			.Event = {
 		        .Event      = "GrabPlay_CrushHeavy",
 		        .Keys       = {"LMB"},
@@ -1001,8 +1001,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "GrabPlay Vore",
-			.UIDescription = "Vore the held character.",
+			.UIName        = "抓取互动丸吞",
+			.UIDescription = "丸吞被抓住的角色。",
 			.Event = {
 		        .Event      = "GrabPlay_Vore",
 		        .Keys       = {"V"},
@@ -1014,8 +1014,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "GrabPlay Kiss",
-			.UIDescription = "Kiss the held character, healing them.",
+			.UIName        = "抓取互动亲吻",
+			.UIDescription = "亲吻被抓取的角色，并治疗对方。",
 			.Event = {
 		        .Event      = "GrabPlay_Kiss",
 		        .Keys       = {"E"},
@@ -1027,8 +1027,8 @@ namespace GTS {
 		{
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "GrabPlay Vore During Kiss",
-			.UIDescription = "Vore the held character whilst performing the kiss action.",
+			.UIName        = "抓取互动亲吻时丸吞",
+			.UIDescription = "在执行亲吻动作的同时，丸吞被抓着的角色。",
 			.Event = {
 				.Event      = "GrabPlay_KissVore",
 				.Keys       = {"V"},
@@ -1040,8 +1040,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "GrabPlay Poke",
-			.UIDescription = "Poke the held character.",
+			.UIName        = "抓取互动戳弄",
+			.UIDescription = "戳弄被抓住的角色。",
 			.Event = {
 		        .Event      = "GrabPlay_Poke",
 		        .Keys       = {"LMB"},
@@ -1053,8 +1053,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "GrabPlay Flick",
-			.UIDescription = "Flick the held charcater away, this exits grab mode.",
+			.UIName        = "抓取互动弹指",
+			.UIDescription = "将抓着的角色弹飞，并退出抓取模式。",
 			.Event = {
 		        .Event      = "GrabPlay_Flick",
 		        .Keys       = {"RMB"},
@@ -1066,8 +1066,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "GrabPlay Sandwich",
-			.UIDescription = "Perform a sandwich action.",
+			.UIName        = "抓取互动大腿三明治",
+			.UIDescription = "执行大腿三明治夹击动作。",
 			.Event = {
 		        .Event      = "GrabPlay_Sandwich",
 		        .Keys       = {"S"},
@@ -1079,8 +1079,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "GrabPlay Grind (Enter)",
-			.UIDescription = "Enter the grabplay grind mode, this slowly damages the held character.",
+			.UIName        = "抓取互动研磨（进入）",
+			.UIDescription = "进入抓取互动研磨模式，这会缓慢伤害被抓住的角色。",
 			.Event = {
 		        .Event      = "GrabPlay_GrindStart",
 		        .Keys       = {"W"},
@@ -1092,8 +1092,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kGrabPlay,
 			.AdvFeature    = false,
-			.UIName        = "GrabPlay Grind (Exit)",
-			.UIDescription = "Exit grab play grind mode.",
+			.UIName        = "抓取互动研磨（退出）",
+			.UIDescription = "退出抓取互动研磨模式。",
 			.Event = {
 		        .Event      = "GrabPlay_GrindStop",
 		        .Keys       = {"W"},
@@ -1110,8 +1110,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCamera,
 			.AdvFeature    = false,
-			.UIName        = "Camera Reset (Horizontal)",
-			.UIDescription = "Reset the temporary horizontal camera offsets.",
+			.UIName        = "镜头重置（水平）",
+			.UIDescription = "重置临时水平镜头偏移量。",
 			.Event = {
 		        .Event      = "HorizontalCameraReset",
 		        .Keys       = {"RIGHT", "LEFT"},
@@ -1121,8 +1121,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCamera,
 			.AdvFeature    = false,
-			.UIName        = "Camera Reset (Vertical)",
-			.UIDescription = "Reset the temporary vertical camera offsets.",
+			.UIName        = "镜头重置(垂直)",
+			.UIDescription = "重置临时的垂直镜头偏移。",
 			.Event = {
 		        .Event      = "VerticalCameraReset",
 		        .Keys       = {"UP", "DOWN"},
@@ -1132,8 +1132,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCamera,
 			.AdvFeature    = false,
-			.UIName        = "Shift Camera (Right)",
-			.UIDescription = "Temporarily shift the camera to the right.",
+			.UIName        = "平移镜头（右）",
+			.UIDescription = "暂时将镜头向右平移。",
 			.Event = {
 		        .Event      = "CameraRight",
 		        .Keys       = {"LALT", "RIGHT"},
@@ -1143,8 +1143,8 @@ namespace GTS {
 		{
 			.UICategory    = LInputCategory_t::kCamera,
 			.AdvFeature    = false,
-			.UIName        = "Shift Camera (Left)",
-			.UIDescription = "Temporarily shift the camera to the left.",
+			.UIName        = "镜头平移（左）",
+			.UIDescription = "暂时将镜头左移。",
 			.Event = {
 				.Event      = "CameraLeft",
 				.Keys       = {"LALT", "LEFT"},
@@ -1154,8 +1154,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCamera,
 			.AdvFeature    = false,
-			.UIName        = "Shift Camera (Up)",
-			.UIDescription = "Temporarily shift the camera upwards.",
+			.UIName        = "镜头平移（上）",
+			.UIDescription = "暂时将镜头上移。",
 			.Event = {
 		        .Event      = "CameraUp",
 		        .Keys       = {"LALT", "UP"},
@@ -1165,8 +1165,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCamera,
 			.AdvFeature    = false,
-			.UIName        = "Shift Camera (Down)",
-			.UIDescription = "Temporarily shift the camera downwards.",
+			.UIName        = "镜头平移（向下）",
+			.UIDescription = "临时将镜头向下平移。",
 			.Event = {
 		        .Event      = "CameraDown",
 		        .Keys       = {"LALT", "DOWN"},
@@ -1176,8 +1176,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kCamera,
 			.AdvFeature    = false,
-			.UIName        = "Cycle Camera Mode",
-			.UIDescription = "Switch between alternative camera modes.",
+			.UIName        = "切换镜头模式",
+			.UIDescription = "在不同的镜头模式之间切换。",
 			.Event = {
 		        .Event      = "SwitchCameraMode",
 		        .Keys       = {"F2"}
@@ -1191,8 +1191,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kMisc,
 			.AdvFeature    = false,
-			.UIName        = "Attack Speedup",
-			.UIDescription = "Increase the attack speed of some animations.",
+			.UIName        = "攻击加速",
+			.UIDescription = "提高部分动画的攻击速度。",
 			.Event = {
 		        .Event      = "AnimSpeedUp",
 		        .Keys       = {"LMB"},
@@ -1202,8 +1202,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kMisc,
 			.AdvFeature    = false,
-			.UIName        = "Attack Slowdown",
-			.UIDescription = "Decrease the attack speed of some animations.",
+			.UIName        = "攻击减速",
+			.UIDescription = "降低部分动画的攻击速度。",
 			.Event = {
 		        .Event      = "AnimSpeedDown",
 		        .Keys       = {"RMB"},
@@ -1213,8 +1213,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kMisc,
 			.AdvFeature    = false,
-			.UIName        = "Attack Max Speed",
-			.UIDescription = "Sets the attack speed to max for supported actions.",
+			.UIName        = "攻击最大速度",
+			.UIDescription = "将支持的动作的攻击速度设为最大。",
 			.Event = {
 		        .Event      = "AnimMaxSpeed",
 		        .Keys       = {"LMB", "RMB"},
@@ -1224,8 +1224,8 @@ namespace GTS {
 		{
 			.UICategory    = LInputCategory_t::kMisc,
 			.AdvFeature    = false,
-			.UIName        = "Struggle Up",
-			.UIDescription = "Attempt to escape hugs or being grabbed",
+			.UIName        = "向上挣扎",
+			.UIDescription = "尝试挣脱拥抱或抓取状态",
 			.Event = {
 		        .Event      = "StruggleUp",
 		        .Keys       = {"W"},
@@ -1235,8 +1235,8 @@ namespace GTS {
 		{
 			.UICategory    = LInputCategory_t::kMisc,
 			.AdvFeature    = false,
-			.UIName        = "Struggle Down",
-			.UIDescription = "Attempt to escape hugs or being grabbed",
+			.UIName        = "向下挣扎",
+			.UIDescription = "尝试挣脱拥抱或抓取状态",
 			.Event = {
 		        .Event      = "StruggleDown",
 		        .Keys       = {"S"},
@@ -1246,8 +1246,8 @@ namespace GTS {
 		{
 			.UICategory    = LInputCategory_t::kMisc,
 			.AdvFeature    = false,
-			.UIName        = "Struggle Left",
-			.UIDescription = "Attempt to escape hugs or being grabbed",
+			.UIName        = "向左挣扎",
+			.UIDescription = "尝试挣脱拥抱或抓取状态",
 			.Event = {
 		        .Event      = "StruggleLeft",
 		        .Keys       = {"A"},
@@ -1257,8 +1257,8 @@ namespace GTS {
 		{
 			.UICategory    = LInputCategory_t::kMisc,
 			.AdvFeature    = false,
-			.UIName        = "Struggle Right",
-			.UIDescription = "Attempt to escape hugs or being grabbed",
+			.UIName        = "向右挣扎",
+			.UIDescription = "尝试挣脱拥抱或抓取状态",
 			.Event = {
 		        .Event      = "StruggleRight",
 		        .Keys       = {"D"},
@@ -1273,8 +1273,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Shrink Outburst",
-			.UIDescription = "Do a shrink outburst attack, shrinking everyone near you.",
+			.UIName        = "缩小爆发",
+			.UIDescription = "释放缩小爆发，缩小周围所有人。",
 			.Event = {
 		        .Event      = "ShrinkOutburst",
 		        .Keys       = {"LSHIFT", "F"},
@@ -1283,8 +1283,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Size Reseve (Use)",
-			.UIDescription = "Apply the stored size reserve (the longer this is held down the more size is converted).",
+			.UIName        = "体型储备（使用）",
+			.UIDescription = "使用储存的体型储备（按住的时间越长，转化出的体型越多）。",
 			.Event = {
 		        .Event      = "SizeReserve",
 		        .Keys       = {"E"},
@@ -1296,8 +1296,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Size Reserve (Display)",
-			.UIDescription = "Show a notification containing the amount of stored size reserve.",
+			.UIName        = "体型储备（显示）",
+			.UIDescription = "显示一条包含已储存体型储备量的通知。",
 			.Event = {
 		        .Event      = "DisplaySizeReserve",
 		        .Keys       = {"F"},
@@ -1309,8 +1309,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Grow (Rapid)",
-			.UIDescription = "A one-off animated growth spurt.",
+			.UIName        = "增长（快速）",
+			.UIDescription = "一次性的带动画成长爆发。",
 			.Event = {
 		        .Event      = "RapidGrowth",
 		        .Keys       = {"LSHIFT", "1"},
@@ -1319,8 +1319,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Shrink (Rapid)",
-			.UIDescription = "A one-off animated shrink spurt.",
+			.UIName        = "缩小（快速）",
+			.UIDescription = "一次性的带动画缩小爆发。",
 			.Event = {
 		        .Event      = "RapidShrink",
 		        .Keys       = {"LSHIFT", "2"},
@@ -1329,8 +1329,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Grow (Manual)",
-			.UIDescription = "Slow continuous growth.",
+			.UIName        = "增长（手动）",
+			.UIDescription = "缓慢持续成长。",
 			.Event = {
 		        .Event      = "ManualGrow",
 		        .Keys       = {"UP", "LEFT"},
@@ -1340,8 +1340,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Shrink (Manual)",
-			.UIDescription = "Slow continuous shrinking.",
+			.UIName        = "缩小（手动）",
+			.UIDescription = "缓慢持续缩小。",
 			.Event = {
 		        .Event      = "ManualShrink",
 		        .Keys       = {"DOWN", "LEFT"},
@@ -1351,8 +1351,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Grow Followers (Manual)",
-			.UIDescription = "Slow continuous growth.",
+			.UIName        = "增大随从体型（手动）",
+			.UIDescription = "缓慢持续成长。",
 			.Event = {
 		        .Event      = "ManualGrowOther",
 		        .Keys       = {"LSHIFT", "UP", "LEFT"},
@@ -1362,8 +1362,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Shrink Folowers (Manual)",
-			.UIDescription = "Slow continuous shrinking.",
+			.UIName        = "随从缩小（手动）",
+			.UIDescription = "缓慢持续缩小。",
 			.Event = {
 		        .Event      = "ManualShrinkOther",
 		        .Keys       = {"LSHIFT", "DOWN", "LEFT"},
@@ -1373,8 +1373,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Grow (Incremental)",
-			.UIDescription = "An incremental non animated growth spurt.",
+			.UIName        = "成长（递增）",
+			.UIDescription = "一次无动画的渐进式成长爆发。",
 			.Event = {
 		        .Event      = "ManualGrowOverTime",
 		        .Keys       = {"NUMPAD8"},
@@ -1384,8 +1384,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Shrink (Incremental)",
-			.UIDescription = "An incremental non animated shrink spurt.",
+			.UIName        = "缩小（递增）",
+			.UIDescription = "无动画的渐进式缩小爆发。",
 			.Event = {
 		        .Event      = "ManualShrinkOverTime",
 		        .Keys       = {"NUMPAD4"},
@@ -1395,8 +1395,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Grow Folowers (Incremental)",
-			.UIDescription = "An incremental non animated growth spurt.",
+			.UIName        = "随从增长（增量）",
+			.UIDescription = "一次无动画的渐进式成长爆发。",
 			.Event = {
 		        .Event      = "ManualGrowOtherOverTime",
 		        .Keys       = {"NUMPAD5"},
@@ -1406,8 +1406,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Shrink Folowers (Incremental)",
-			.UIDescription = "An incremental non animated shrink spurt.",
+			.UIName        = "缩小随从体型（增量式）",
+			.UIDescription = "无动画的渐进式缩小爆发。",
 			.Event = {
 		        .Event      = "ManualShrinkOtherOverTime",
 		        .Keys       = {"NUMPAD2"},
@@ -1417,8 +1417,8 @@ namespace GTS {
         {
 			.UICategory    = LInputCategory_t::kAbility,
 			.AdvFeature    = false,
-			.UIName        = "Protect Small Ones",
-			.UIDescription = "Activate the \"Protect Small Ones\" perk granting size damage immunity to others around you.",
+			.UIName        = "保护小个子",
+			.UIDescription = "激活“保护小家伙”技能，使你周围的其他人免疫体型伤害。",
 			.Event = {
 		        .Event      = "ProtectSmallOnes",
 		        .Keys       = {"C"},
