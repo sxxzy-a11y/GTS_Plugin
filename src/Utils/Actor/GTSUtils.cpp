@@ -918,7 +918,7 @@ namespace GTS {
 	void LaunchImmunityTask(Actor* giant) {
 		auto transient = Transient::GetActorData(giant);
 		if (transient) {
-			if (!transient->ProtectionEnabled) Notify("Tiny Protection Started: allies are safe from your steps");
+			if (!transient->ProtectionEnabled) Notify("微小保护已开启: 盟友不会被你踩伤");
 			transient->ProtectionEnabled = true;
 		}
 
@@ -945,7 +945,7 @@ namespace GTS {
 				return true; // Have enough stamina ? Disallow to check further
 			}
 			if (transient) {
-				if (transient->ProtectionEnabled) Notify("Tiny Protection Ended: out of staamina");
+				if (transient->ProtectionEnabled) Notify("微小保护已结束: 耐力耗尽");
 				transient->ProtectionEnabled = false; // reset protection to default value
 				TinyProtection::ResetProtectionEstimate(data);
 			}
