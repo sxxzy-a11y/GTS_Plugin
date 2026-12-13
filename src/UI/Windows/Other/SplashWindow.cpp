@@ -39,7 +39,7 @@ namespace GTS {
 
 			ImGui::Text(
 				"Size Matters - %s\n"
-				"Press %s or type \"gts menu\" in the console to open the mod's settings while in-game.",
+				"在游戏中按 %s，或在控制台输入 \"gts menu\"，即可打开本 mod 的设置。",
 				GTSPlugin::ModVersion.string(".").c_str(), 
 				GetSettingsKeybind().c_str()
 			);
@@ -57,7 +57,7 @@ namespace GTS {
 
 				std::string msg = fmt::format(
 					"Unsupported Game version: {}!\n"
-					"THE MOD MAY CRASH OR BEHAVE UNEXPECTENDLY. YOU HAVE BEEN WARNED.",
+					"本模组可能会崩溃或出现意外行为。你已被警告。",
 					ver.string()
 				);
 

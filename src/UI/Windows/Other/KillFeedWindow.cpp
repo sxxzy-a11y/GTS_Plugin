@@ -203,12 +203,12 @@ namespace GTS {
 				case DeathType::kAbsorbed:
 				case DeathType::kBreastAbsorbed: 
 				{
-					DeathTypeStr = RandomBool() ? "Engulfed" : "Absorbed";
+					DeathTypeStr = RandomBool() ? "被吞没" : "已吸收";
 					break;
 				}
 				case DeathType::kThighSuffocated:
 				{
-					DeathTypeStr = "Suffocated";
+					DeathTypeStr = "已窒息";
 					break;
 				}
 				case DeathType::kBreastSuffocated: 
@@ -235,7 +235,7 @@ namespace GTS {
 				case DeathType::kGrabCrushed:
 				case DeathType::kFingerCrushed: 
 				{
-					DeathTypeStr = "Crushed";
+					DeathTypeStr = "已压碎";
 					break;
 				}
 				case DeathType::kHugCrushed: 
@@ -245,28 +245,28 @@ namespace GTS {
 				}
 				case DeathType::kThighSandwiched: 
 				{
-					DeathTypeStr = "Sandwiched";
+					DeathTypeStr = "大腿三明治中";
 					break;
 				}
 				case DeathType::kGrinded:
 				case DeathType::kThighGrinded: 
 				{
-					DeathTypeStr = "Pulverized";
+					DeathTypeStr = "已粉碎";
 					break;
 				}
 				case DeathType::kErasedFromExistence: 
 				{
-					DeathTypeStr = "Erased";
+					DeathTypeStr = "已抹除";
 					break;
 				}
 				case DeathType::kKicked: 
 				{
-					DeathTypeStr = "Kicked";
+					DeathTypeStr = "已被踢";
 					break;
 				}
 				case DeathType::kEaten: 
 				{
-					DeathTypeStr = "Vored";
+					DeathTypeStr = "已被丸吞";
 					break;
 				}
 				//Generic "Killed"
@@ -275,7 +275,7 @@ namespace GTS {
 				case DeathType::kVanillaEvt:
 				case DeathType::kOtherSources: 
 				{
-					DeathTypeStr = "Killed";
+					DeathTypeStr = "已击杀";
 					break;
 				}
 			}
@@ -329,7 +329,7 @@ namespace GTS {
 		// Demo entries if configuring
 		if (Configuring) {
 			static std::unique_ptr<ImGuiEx::KillEntry> DemoEntry = std::make_unique<ImGuiEx::KillEntry>(
-				"Attacker", "Victim", PlayerCharacter::GetSingleton()->CreateRefHandle(), "Killed", ImGuiEx::KillPriority::kNPC
+				"攻击者", "受害者", PlayerCharacter::GetSingleton()->CreateRefHandle(), "已击杀", ImGuiEx::KillPriority::kNPC
 			);
 
 			for (uint8_t i = 0; i < ExtraSettings.iMaxVisibleEntries; i++) {
