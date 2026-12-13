@@ -164,7 +164,7 @@ namespace Hooks {
 			if (m_version) {
 				return m_version->string(".");
 			}
-			return "any runtime";
+			return "任意运行时";
 		}
 
 	private:
