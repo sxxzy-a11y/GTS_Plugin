@@ -77,7 +77,7 @@ namespace GTS {
 	}
 
 	void ConsoleManager::CMD_Version() {
-		Cprint("--- Giantess Mod: Size Matters ---");
+		Cprint("--- 巨女MOD: 体型差 ---");
 		Cprint("Version: {}", GTSPlugin::ModVersion.string());
 		Cprint("Dll Build Date: {} {}", __DATE__, __TIME__);
 		Cprint("Git Commit Date: {}", git_CommitDate());
