@@ -192,7 +192,7 @@ namespace GTS {
             return;
         }
         if (!CanTriggerKillMove(PlayerCharacter::GetSingleton(), victim, Cause, base_damage, crush_mult)) {
-            logger::info("Can't start Breast killmove");
+            logger::info("无法开始双峰终结技");
             return;
         }
         
