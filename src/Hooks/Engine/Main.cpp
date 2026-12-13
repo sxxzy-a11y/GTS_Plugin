@@ -99,7 +99,7 @@ namespace Hooks {
 		const std::uintptr_t address = site.address() + offset.offset();
 
 		if (!address) {
-			s_smpBridgeStatus = "call site could not be resolved";
+			s_smpBridgeStatus = "调用点无法解析";
 			logger::warn("SMP bridge: {}", s_smpBridgeStatus);
 			return;
 		}
@@ -114,11 +114,11 @@ namespace Hooks {
 		s_smpBridgeActive = true;
 		s_smpInstalled = !unhooked;
 		if (unhooked) {
-			s_smpBridgeStatus = "installed, but nothing had hooked the call site - either HDT-SMP is not present, or it will wrap us and we will run before its write";
+			s_smpBridgeStatus = "已安装，但没有任何东西钩住调用点——要么 HDT-SMP 不存在，要么它会包装我们，而我们会在它写入之前运行";
 			logger::warn("SMP bridge: {}", s_smpBridgeStatus);
 		}
 		else {
-			s_smpBridgeStatus = "installed outermost, running after HDT-SMP's transform write";
+			s_smpBridgeStatus = "安装在最外层，在 HDT-SMP 的变换写入之后运行";
 			logger::info("SMP bridge: {} (previous target 0x{:X})", s_smpBridgeStatus, existing);
 		}
 	}
