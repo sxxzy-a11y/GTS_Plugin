@@ -53,7 +53,7 @@ namespace Scan {
         switch (outcome.zone) {
             case AimZone::Far:
                 SetStompBlendValues(giant, farZone.result.blend_x, FixYBlend(farZone.left, farZone.result.blend_y, farZone.result.fixBlending), 
-                    "Far Auto Aim Zone"
+                    "远距离自动瞄准区域"
                 );
                 outcome.left = farZone.left;
                 outcome.hit = true;
@@ -71,7 +71,7 @@ namespace Scan {
                 break;
             case AimZone::Close:
                 SetStompBlendValues(giant, close.result.blend_x, FixYBlend(close.left, close.result.blend_y, close.result.fixBlending), 
-                    "Close Auto Aim Zone"
+                    "近距离自动瞄准区域"
                 );
                 outcome.left = close.left;
                 outcome.hit = true;
@@ -165,7 +165,7 @@ namespace GTS {
         SetStompBlendValues(giant,
             RandomFloat(0.0025f, range_x), 
             RandomFloat(left ? -0.0025f : 0.0025f, left ? -range_y : range_y),
-            "Randomize Blend"
+            "随机化混合"
         );
     }
 

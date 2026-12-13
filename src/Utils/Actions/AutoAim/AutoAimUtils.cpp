@@ -109,7 +109,7 @@ namespace {
                 out_result->victim = victim;
                 out_result->victim_color = color;
             } else {
-                SetStompBlendValues(giant, params.blendX, params.blendY, "Finalize Aim Function");
+                SetStompBlendValues(giant, params.blendX, params.blendY, "完成瞄准函数");
             }
         } else if (IsInRange(params.finalDistance, params.maxDistance)) {
             left = RandomBool();
@@ -219,7 +219,7 @@ namespace GTS {
                 out_result->inPercent_Forward = params.inPercent_Forward;
                 out_result->inPercent_Side = params.inPercent_Side;
             } else {
-                SetStompBlendValues(giant, params.blendX, params.blendY, "Breast Slam");
+                SetStompBlendValues(giant, params.blendX, params.blendY, "双峰拍击");
             }
             return true;
         }
@@ -247,7 +247,7 @@ namespace GTS {
 
             params.blendX = ApplyMagnitude(params.blendX);
             params.blendY = ApplyMagnitude(params.blendY, 1.5f);
-            DebugLogBlend(giant, victim, params.blendX, params.blendY, "Sneak Butt Slam");
+            DebugLogBlend(giant, victim, params.blendX, params.blendY, "潜行臀部猛击");
 
             return FinalizeAim(giant, left_butt, victim, params, out_result, Breast_Color);
         }
@@ -285,7 +285,7 @@ namespace GTS {
             params.blendX = ApplyMagnitude(params.blendX);
             params.blendY = ApplyMagnitude(params.blendY);
 
-            DebugLogBlend(giant, victim, params.blendX, params.blendY, "Hand Aim Far");
+            DebugLogBlend(giant, victim, params.blendX, params.blendY, "手部远距离瞄准");
 
             ConfigureEnemyTracking(out_result, max_distance, handPos, false, false);
 
@@ -333,7 +333,7 @@ namespace GTS {
             params.blendY = ApplyMagnitude(params.blendY);
             std::string debugString = "Hand Aim";
             if (strong_Attack) {
-                debugString +=" Far Strong";
+                debugString +=" 远距离强击";
             }
             DebugLogBlend(giant, victim, params.blendX, params.blendY, debugString);
 
@@ -375,7 +375,7 @@ namespace GTS {
 
             params.blendX = ApplyMagnitude(params.blendX);
             params.blendY = ApplyMagnitude(params.blendY);
-            DebugLogBlend(giant, victim, params.blendX, params.blendY, "Close Stomp");
+            DebugLogBlend(giant, victim, params.blendX, params.blendY, "近距离践踏");
 
             ConfigureEnemyTracking(out_result, max_distance, footPos, false, true);
 
@@ -409,7 +409,7 @@ namespace GTS {
 
             params.blendX = ApplyMagnitude(params.blendX);
             params.blendY = ApplyMagnitude(params.blendY);
-            DebugLogBlend(giant, victim, params.blendX, params.blendY, "Far Stomp");
+            DebugLogBlend(giant, victim, params.blendX, params.blendY, "远距离践踏");
 
             ConfigureEnemyTracking(out_result, max_distance, footPos, true, false);
             
@@ -466,21 +466,21 @@ namespace GTS {
             double Start = Time::WorldTimeElapsed();
 
             const bool Up = outcome.positiveX;
-            logger::info("Starting Track Tiny task");
+            logger::info("开始追踪微小目标任务");
             TaskManager::RunFor(taskname, 2.0f / GetAnimationSlowdown(giant), [=](auto& progressData){
                 if (!giantHandle) {
-                    logger::info("No Giant");
+                    logger::info("无巨人");
                     return false;
                 }
                 if (!tinyHandle) {
-                    logger::info("No Tiny");
+                    logger::info("无微小化");
                     return false;
                 }
                 auto giantRef = giantHandle.get().get();
                 auto tinyRef = tinyHandle.get().get();
 
                 if (!giantRef->Is3DLoaded() || !tinyRef->Is3DLoaded()) {
-                    logger::info("Not 3d loaded");
+                    logger::info("未加载 3D 模型");
                     return false;
                 }
                 // Time::GGTM() = World Speed multiplier
@@ -502,7 +502,7 @@ namespace GTS {
                         CalculateAngleBasedSideBlend(giant, outcome.startPos, tinyRef->GetPosition(), params);
                     }
                     SetStompBlendValues(giant, FixXBlend(Up, params.blendX), FixYBlend(outcome.left, params.blendY, outcome.fixBlending), 
-                        "Tracking Enemy", false
+                        "追踪敌人", false
                     );
                     HighlightVictim(giant, outcome.victim, outcome);
                     return true;
