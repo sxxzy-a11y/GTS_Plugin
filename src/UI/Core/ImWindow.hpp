@@ -9,8 +9,8 @@ namespace GTS {
     class ImWindow {
 
         protected:
-        std::string m_name = "Default";
-        std::string m_title = "Default";
+        std::string m_name = "默认";
+        std::string m_title = "默认";
 
 		private:
         struct FadeSettings {

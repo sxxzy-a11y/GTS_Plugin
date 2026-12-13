@@ -4,7 +4,7 @@ namespace GTS {
     
     class ImCategory {
         protected:
-        std::string m_name = "Default";
+        std::string m_name = "默认";
         bool m_visible = true; //Visible by default
 
         public:
