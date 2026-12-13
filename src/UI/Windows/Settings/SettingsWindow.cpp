@@ -107,7 +107,7 @@ namespace GTS {
 
 	void SettingsWindow::Init() {
 
-		m_title = "Size Matters - Settings";
+		m_title = "体型至上 - 设置";
 		m_name = "Settings";
 		m_busy = false;
 		m_windowType = WindowType::kSettings;
@@ -157,7 +157,7 @@ namespace GTS {
 		BuildFooterText();
 
 		InputManager::RegisterInputEvent("OpenModSettings", OpenSettingsKeybindCallback);
-		ConsoleManager::RegisterCommand("menu", OpenSettingsConsoleCallback,"Open the settings menu");
+		ConsoleManager::RegisterCommand("menu", OpenSettingsConsoleCallback,"打开设置菜单");
 	}
 
 	void SettingsWindow::RequestClose() {
@@ -193,14 +193,14 @@ namespace GTS {
 
 		if (!State::Ready() && !m_show) {
 			logger::warn("Can't show menu: Not Ingame!");
-			Cprint("Can not open the settings menu at this time. Try again in game.");
+			Cprint("此时无法打开设置菜单。请在游戏中重试。");
 			return;
 		}
 
 		if (State::IsInBlockingMenu() && !m_show ) {
 			logger::warn("Can't show menu: A Conflicting game menu is open!");
-			Cprint("Can not open the settings menu at this time. A conflicting game menu is open.");
-			DebugNotification("Can not open the settings menu at this time.", nullptr, false);
+			Cprint("当前无法打开设置菜单。有冲突的游戏菜单已打开。");
+			DebugNotification("当前无法打开设置菜单。", nullptr, false);
 			return;
 		}
 
@@ -319,7 +319,7 @@ namespace GTS {
 
 		{  // Draw Sidebar
 
-			ImGui::BeginChild("Sidebar", ImVec2(CategoryMgr->GetLongestCategory(), ImGui::GetContentRegionAvail().y), true);
+			ImGui::BeginChild("侧边栏", ImVec2(CategoryMgr->GetLongestCategory(), ImGui::GetContentRegionAvail().y), true);
 			ImGui::BeginDisabled(m_disableUIInteraction);
 			ImFontManager::Push(ImFontManager::ActiveFontType::kSidebar);
 
