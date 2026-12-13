@@ -18,8 +18,8 @@ namespace GTS {
 			"You can perform most size-related actions (Vore, Grab, Hug Crush, etc.) "
 			"while being same size with as your foe but performing them wastes some of Tiny Calamity's duration.";
 		inline PSString TinyCalamity_Word2 = 
-			"You feel insane power within yourself, you can't sprint";
+			"你感到体内力量失控，无法疾跑";
 		inline PSString TinyCalamity_Word3 = 
-			"You're overwhelmed by raw power, you can't sprint.";
+			"你被原始力量压得喘不过气，无法冲刺。";
 	};
 }

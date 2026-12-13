@@ -84,7 +84,7 @@ namespace GTS {
 			if (CalamityLevel > 1.01f) {
 				GetActiveEffect()->duration *= (dur_Penalty) + (Config::Advanced.bEndlessCalamity ? 999999.0f : 0.0f);
 			}
-			Cprint("Calamity Level: {}", CalamityLevel);
+			Cprint("灾厄等级: {}", CalamityLevel);
 			RecordTinyCalamity(caster, GetActiveEffect()->elapsedSeconds, GetActiveEffect()->duration, true);
 			if (caster->IsPlayerRef() && !Persistent::MSGSeenTinyCamity.value) {
 				PrintMessageBox(TinyCalamityMessage);
