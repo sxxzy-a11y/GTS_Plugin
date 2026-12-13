@@ -19,16 +19,16 @@ namespace {
 
 	// ------- Tooltips -------
 
-	PSString TDamageBonus = "Non-size related damage multiplier. Affects both Physical and Magic damage.";
-	PSString THHDamage = "Extra foot damage multiplier when wearing high heels.";
-	PSString TShrinkResist = "Shrink Resistance reduces the effectiveness of any shrinking spell and/or effect.";
-	PSString TAbsorbedAttributesCap = "Absorbed Attributes cannot exceed this number";
+	PSString TDamageBonus = "非体型伤害倍率。影响物理与魔法伤害。";
+	PSString THHDamage = "穿高跟鞋时脚部的额外伤害倍率。";
+	PSString TShrinkResist = "缩小抗性会降低一切缩小法术和/或效果的效力。";
+	PSString TAbsorbedAttributesCap = "吸收的属性不能超过此数值";
 
 	PSString TStoredAttributes = "Stored Attributes are permanent increases to either Health, Magicka or Stamina, that have not been absorbed yet.\n"
 						         "They'll be randomly distributed between the three main attributes\n"
-						         "Complete perk the requirements to fully utilize them and convert them to absorbed attributes";
+						         "完成技能的要求，以充分利用它们并将其转化为吸收属性";
 
-	PSString TAbsorbedAttributes = "Absorbed attributes are a permanent increase to Health, Magicka or Stamina";
+	PSString TAbsorbedAttributes = "吸收的属性会永久提升生命、魔法或耐力";
 
 }
 
@@ -168,19 +168,19 @@ namespace ImGuiEx {
 		const bool section3_active = m_expandedSec == Section::kSectionAttributes;
 
 		if (section1_active) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
-		if (ImageButton("##ExtraInfo", ImageList::Infocard_ExtraInfo, m_baseIconSize, "Show Extended Info")) {
+		if (ImageButton("##ExtraInfo", ImageList::Infocard_ExtraInfo, m_baseIconSize, "显示扩展信息")) {
 			m_expandedSec = section1_active ? Section::kNone : Section::kSectionExtra;
 		}
 		if (section1_active) ImGui::PopStyleColor();
 		
 		if (section2_active) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
-		if (ImageButton("##KillInfo", ImageList::Infocard_Kills, m_baseIconSize, "Show Kill Count Info")) {
+		if (ImageButton("##KillInfo", ImageList::Infocard_Kills, m_baseIconSize, "显示击杀计数信息")) {
 			m_expandedSec = section2_active ? Section::kNone : Section::kSectionKillInfo;
 		}
 		if (section2_active) ImGui::PopStyleColor();
 
 		if (section3_active) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
-		if (ImageButton("##StatInfo", ImageList::Infocard_StolenStats, m_baseIconSize, "Show Stolen Attributes")) {
+		if (ImageButton("##StatInfo", ImageList::Infocard_StolenStats, m_baseIconSize, "显示窃取的属性")) {
 			m_expandedSec = section3_active ? Section::kNone : Section::kSectionAttributes;
 		}
 		if (section3_active) ImGui::PopStyleColor();
@@ -208,7 +208,7 @@ namespace ImGuiEx {
 		uint32_t drawnIcons = m_buffs->Draw(Data.pTargetActor.get().get(), 0, 0, nullptr, false);
 
 		if (drawnIcons == 0) {
-			const char* txt = "No Buffs Active";
+			const char* txt = "无生效中的增益";
 			const ImVec2 textSize = ImGui::CalcTextSize(txt);
 			ImGui::SetCursorPos({
 				Size.x *.5f - (textSize.x * .5f),
@@ -233,13 +233,13 @@ namespace ImGuiEx {
 			// --------------------------------- Highest Damage
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
-			ImGui::Text("Highest Damage:");
+			ImGui::Text("最高伤害：");
 			ImGui::TableSetColumnIndex(1);
 			ImGui::Text("%.1f", Data.fHighestDamage);
 			// --------------------------------- Max Size
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
-			ImGui::Text("Max Size:");
+			ImGui::Text("最大体型：");
 			ImGui::TableSetColumnIndex(1);
 
 			if (Data.fScaleMax > 2500.f) {
@@ -247,7 +247,7 @@ namespace ImGuiEx {
 			}
 			else {
 				if (bMassModeEnabled) {
-					ImGui::Text("%.2fx out of %.2fx", Data.fScaleMax, Data.fMassModeScaleMax);
+					ImGui::Text("%.2fx / %.2fx", Data.fScaleMax, Data.fMassModeScaleMax);
 				}
 				else {
 					ImGui::Text("%.2fx", Data.fScaleMax);
@@ -320,7 +320,7 @@ namespace ImGuiEx {
 					"- Size Essence Increases the maximum achievable size when the size limit cap is set to \"Skill Based\"\n"
 					"- If Size Gain mode is set to \"Mass Mode\", then Essence Bonus is reduced by {:.0f}%% \n"
 					"- Essence is gained by killing and absorbing dragons while having the correct perk.\n"
-					"- Or by consuming specific potions found all around the world."
+					"- 或通过服用在世界各处找到的特定药水。"
 				),
 				(bMassModeEnabled ? BonusSize_EssenceAndDragons * MassMode_ElixirPowerMultiplier : BonusSize_EssenceAndDragons * 1.0f), //"Size Essence & Absorbed Dragons: +{:.2f}x\n"
 				BonusSize_CollosalGrowth,                                                                                               //"Colossal Growth: +{:.2f}x\n"
@@ -333,7 +333,7 @@ namespace ImGuiEx {
 			// --------------------------------- Skill Level
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
-			ImGui::Text("Skill Level:");
+			ImGui::Text("技能等级：");
 			ImGui::TableSetColumnIndex(1);
 			ImGui::Text("%.0f (%.0f%%)", Data.fSkillLevel, (Data.fSkillRatio * 100.f));
 
@@ -341,7 +341,7 @@ namespace ImGuiEx {
 			// --------------------------------- Shrink Resistance
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
-			ImGui::Text("Shrink Resistance:");
+			ImGui::Text("缩小抗性：");
 			ImGuiEx::Tooltip(TShrinkResist, true);
 			ImGui::TableSetColumnIndex(1);
 			ImGui::Text("%.1f%%", Data.fShrinkResistance);
@@ -357,7 +357,7 @@ namespace ImGuiEx {
 			// --------------------------------- Bonus Size
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
-			ImGui::Text("Bonus Size:");
+			ImGui::Text("额外体型：");
 			ImGuiEx::Tooltip(TotalSizeBonusCalculation.c_str(), true);
 			ImGui::TableSetColumnIndex(1);
 			ImGui::Text(
@@ -370,7 +370,7 @@ namespace ImGuiEx {
 			// ---------------------------------  High Heel Damage
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
-			ImGui::Text("High Heel Damage:");
+			ImGui::Text("高跟鞋伤害：");
 			ImGuiEx::Tooltip(THHDamage, true);
 			ImGui::TableSetColumnIndex(1);
 			ImGui::Text("+%.0f%%", Data.fHighHeelDamageBonus);
@@ -379,7 +379,7 @@ namespace ImGuiEx {
 			// ---------------------------------  Damage Multiplier
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
-			ImGui::Text("Bonus Damage:");
+			ImGui::Text("额外伤害：");
 			ImGuiEx::Tooltip(TDamageBonus, true);
 			ImGui::TableSetColumnIndex(1);
 			ImGui::Text("%.1f%%", Data.fDamageBonus);
@@ -388,7 +388,7 @@ namespace ImGuiEx {
 			// --------------------------------- Carry Weight
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
-			ImGui::Text("Bonus Carry Weight:");
+			ImGui::Text("额外负重：");
 			ImGui::TableSetColumnIndex(1);
 			ImGui::Text("%.1f", Data.fCarryWeightBonus);
 
@@ -396,7 +396,7 @@ namespace ImGuiEx {
 			// --------------------------------- Speed Multiplier
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
-			ImGui::Text("Bonus Speed:");
+			ImGui::Text("速度加成：");
 			ImGui::TableSetColumnIndex(1);
 			ImGui::Text("%.1f%%", Data.fSpeedMult);
 
@@ -404,7 +404,7 @@ namespace ImGuiEx {
 			// ---------------------------------  Jump Multiplier
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
-			ImGui::Text("Bonus Jump Height:");
+			ImGui::Text("额外跳跃高度：");
 			ImGui::TableSetColumnIndex(1);
 			ImGui::Text("%.1f%%", Data.fJumpMult);
 
@@ -422,13 +422,13 @@ namespace ImGuiEx {
 
 		// 'X' button appears if this actor is targeted OR if this is the player and camera is NOT on player
 		if ((isTargeted && !isPlayer) || (isPlayer && !isCameraOnPlayer)) {
-			if (ImageButton("##Spectate", ImageList::Generic_X, m_baseIconSize, "Revert the camera back to the player character.")) {
+			if (ImageButton("##Spectate", ImageList::Generic_X, m_baseIconSize, "将镜头切回玩家角色。")) {
 				SpectatorManager::ResetTarget(true);
 			}
 		}
 		// "Spectate" button appears for non-player actors that are not targeted
 		else if (!isPlayer) {
-			if (ImageButton("##Spectate", ImageList::Infocard_Spectate, m_baseIconSize, "Spectate this NPC.")) {
+			if (ImageButton("##Spectate", ImageList::Infocard_Spectate, m_baseIconSize, "观战此 NPC。")) {
 				SpectatorManager::SetCameraTarget(a_actor, false);
 			}
 		}
@@ -463,47 +463,47 @@ namespace ImGuiEx {
 
 				ImGui::TableNextRow();
 				ImGui::TableSetColumnIndex(0);
-				ImGui::Text("Stored Attributes:");
+				ImGui::Text("已储存属性：");
 				ImGuiEx::Tooltip(TStoredAttributes, true);
 				ImGui::TableSetColumnIndex(1);
 				ImGui::Text("+%.2f", Data.fStolenAtributes);
 
 				ImGui::TableNextRow();
 				ImGui::TableSetColumnIndex(0);
-				ImGui::Text("Absorbed Attributes:");
+				ImGui::Text("已吸收的属性：");
 				ImGuiEx::Tooltip(TAbsorbedAttributes, true);
 				
 				ImGui::TableNextRow();
 				ImGui::TableSetColumnIndex(0);
-				ImGui::Text(" Max Attributes:");
+				ImGui::Text(" 最大属性：");
 				ImGuiEx::Tooltip(TAbsorbedAttributesCap, true);
 				ImGui::TableSetColumnIndex(1);
 				ImGui::Text("%.2f", Data.fStolenCap);
 
 				ImGui::TableNextRow();
 				ImGui::TableSetColumnIndex(0);
-				ImGui::Text(" Health:");
+				ImGui::Text(" 生命值：");
 				ImGui::TableSetColumnIndex(1);
 				ImGui::Text("+%.2f", Data.fStolenHealth);
 
 				ImGui::TableNextRow();
 				ImGui::TableSetColumnIndex(0);
-				ImGui::Text(" Magicka:");
+				ImGui::Text(" 魔法值：");
 				ImGui::TableSetColumnIndex(1);
 				ImGui::Text("+%.2f", Data.fStolenMagicka);
 
 				ImGui::TableNextRow();
 				ImGui::TableSetColumnIndex(0);
-				ImGui::Text(" Stamina:");
+				ImGui::Text(" 耐力：");
 				ImGui::TableSetColumnIndex(1);
 				ImGui::Text("+%.2f", Data.fStolenStamina);
 
 			} else {
 				ImGui::TableNextRow();
 				ImGui::TableSetColumnIndex(0);
-				ImGui::Text("Missing perk:");
+				ImGui::Text("缺少技能：");
 				ImGui::TableSetColumnIndex(1);
-				ImGui::Text("'Full Assimilation'");
+				ImGui::Text("“完全同化”");
 			}
 			ImGui::EndTable();
 		}
@@ -522,29 +522,29 @@ namespace ImGuiEx {
 
 			//The Row Draws Must be interleaved, as we have 4 columns, a_colOffset > 0 Prevents moving to then next row.
 
-			DrawKillStat(a_actor, "Erased From Existence:", DeathType::kErasedFromExistence, 0 );
-			DrawKillStat(a_actor, "Finger Crushed:",        DeathType::kFingerCrushed,       2 );
-			DrawKillStat(a_actor, "Shrunk To Nothing:",     DeathType::kShrunkToNothing ,    0 );
-			DrawKillStat(a_actor, "Grab Crushed:",          DeathType::kGrabCrushed,         2 );
-			DrawKillStat(a_actor, "Breast Suffocated:",     DeathType::kBreastSuffocated,    0 );
-			DrawKillStat(a_actor, "Butt Crushed:",          DeathType::kButtCrushed,         2 );
-			DrawKillStat(a_actor, "Breast Absorbed:",       DeathType::kBreastAbsorbed,      0 );
-			DrawKillStat(a_actor, "Hug Crushed:",           DeathType::kHugCrushed,          2 );
-			DrawKillStat(a_actor, "Breast Crushed:",        DeathType::kBreastCrushed,       0 );
+			DrawKillStat(a_actor, "已从存在中抹除：", DeathType::kErasedFromExistence, 0 );
+			DrawKillStat(a_actor, "手指碾压：",        DeathType::kFingerCrushed,       2 );
+			DrawKillStat(a_actor, "已缩小至虚无：",     DeathType::kShrunkToNothing ,    0 );
+			DrawKillStat(a_actor, "抓取碾压：",          DeathType::kGrabCrushed,         2 );
+			DrawKillStat(a_actor, "双峰窒息：",     DeathType::kBreastSuffocated,    0 );
+			DrawKillStat(a_actor, "臀部碾压：",          DeathType::kButtCrushed,         2 );
+			DrawKillStat(a_actor, "胸部吸收：",       DeathType::kBreastAbsorbed,      0 );
+			DrawKillStat(a_actor, "拥抱碾碎：",           DeathType::kHugCrushed,          2 );
+			DrawKillStat(a_actor, "胸部碾压：",        DeathType::kBreastCrushed,       0 );
 			DrawKillStat(a_actor, "Crushed:",               DeathType::kCrushed,             2 );
-			DrawKillStat(a_actor, "Thigh Suffocated:",      DeathType::kThighSuffocated,     0 );
+			DrawKillStat(a_actor, "大腿窒息：",      DeathType::kThighSuffocated,     0 );
 			DrawKillStat(a_actor, "Eaten:",                 DeathType::kEaten,               2 );
-			DrawKillStat(a_actor, "Thigh Sandwiched:",      DeathType::kThighSandwiched,     0 );
-			DrawKillStat(a_actor, "Other Sources:",         DeathType::kOtherSources,        2,
+			DrawKillStat(a_actor, "大腿三明治中：",      DeathType::kThighSandwiched,     0 );
+			DrawKillStat(a_actor, "其他来源：",         DeathType::kOtherSources,        2,
 				"Other Sources are:\n"
 				"- Shockwave deaths\n"
 				"- Tiny calamity collision deaths\n"
 				"- Tiny death while grabbed with no action happening\n"
 				"- Overkill weapon damage when large\n"
 			);
-			DrawKillStat(a_actor, "Thigh Crushed:",         DeathType::kThighCrushed);
-			DrawKillStat(a_actor, "Grind Crushed:",         DeathType::kGrinded);
-			DrawKillStat(a_actor, "Kick Crushed:",          DeathType::kKicked);
+			DrawKillStat(a_actor, "大腿碾压：",         DeathType::kThighCrushed);
+			DrawKillStat(a_actor, "研磨碾压：",         DeathType::kGrinded);
+			DrawKillStat(a_actor, "踢击碾压：",          DeathType::kKicked);
 
 			ImGui::EndTable();
 		}
