@@ -60,7 +60,7 @@ namespace {
 				if (transient) {
 					transient->EscapingInteraction = false;
 					transient->EscapingActionProgress = 0.0f;
-					logger::info("Reset Transient Data successfully");
+					logger::info("重置临时数据成功");
 				}
 				return false;
 			}
