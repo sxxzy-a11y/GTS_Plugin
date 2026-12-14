@@ -291,7 +291,7 @@ namespace GTS {
 		m_windowType = kWidget;
 
 		//m_flags;
-		m_name = "Debug";
+		m_name = "调试";
 		m_title = "Debug";
 		m_windowType = kDebug;
 		m_anchorPos = WindowAnchor::kTopLeft;
