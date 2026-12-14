@@ -12,7 +12,7 @@
 namespace GTS {
 
 	CategoryAdvanced::CategoryAdvanced() {
-		m_name = "Advanced";
+		m_name = "高级";
 	}
 
     bool CategoryAdvanced::IsVisible() const {

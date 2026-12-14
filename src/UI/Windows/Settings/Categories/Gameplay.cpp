@@ -139,7 +139,7 @@ namespace GTS {
     }
 
     CategoryGameplay::CategoryGameplay() {
-	    m_name = "Gameplay";
+	    m_name = "玩法";
     }
 
     void CategoryGameplay::DrawLeft() {

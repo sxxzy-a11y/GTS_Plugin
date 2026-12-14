@@ -131,7 +131,7 @@ namespace {
 namespace GTS {
 
 	CategoryAutoAim::CategoryAutoAim() {
-		m_name = "Auto-Aim";
+		m_name = "自动瞄准";
 	}
 
     void CategoryAutoAim::DrawLeft() {

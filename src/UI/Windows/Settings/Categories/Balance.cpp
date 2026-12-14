@@ -17,7 +17,7 @@
 namespace GTS {
 
 	CategoryBalance::CategoryBalance() {
-		m_name = "Balance";
+		m_name = "平衡";
 	}
 
     void CategoryBalance::DrawLeft() {
