@@ -107,7 +107,7 @@ namespace GTS {
 
 	void SettingsWindow::Init() {
 
-		m_title = "体型至上 - 设置";
+		m_title = "Size Matters - 设置";
 		m_name = "Settings";
 		m_busy = false;
 		m_windowType = WindowType::kSettings;
@@ -358,7 +358,7 @@ namespace GTS {
 			// Validate selectedCategory to ensure it's within bounds
 			if (CategoryMgr->m_activeIndex < Categories.size()) {
 				ImCategory* selected = Categories[CategoryMgr->m_activeIndex].get();
-				m_isConfiguringWidgets = selected->GetTitle() == "Widgets"; // Used to force show widget windows
+				m_isConfiguringWidgets = selected->GetTitle() == "小部件"; // Used to force show widget windows
 				selected->Draw(); // Call the Draw method of the selected category
 			}
 			else {
